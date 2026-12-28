@@ -3,7 +3,13 @@
   "extends": ["//"],
   "tasks": {
     "dev": {
-      "passThroughEnv": ["PORT", "FIREBASE_DATABASE_URL"]
+      "passThroughEnv": [
+        "PORT",
+        "FIREBASE_DATABASE_URL",
+        "GOOGLE_APPLICATION_CREDENTIALS",
+        "TMDB_TOKEN",
+        "WEB_ORIGIN"
+      ]
     }
   }
 }
