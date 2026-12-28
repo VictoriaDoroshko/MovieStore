@@ -1,18 +1,25 @@
+import { existsSync } from "fs";
 import path from "path";
 import admin from "firebase-admin";
-import dotenv from "dotenv";
+import { requireEnv } from "./env";
 
-dotenv.config({ path: path.resolve(process.cwd(), ".env.local") });
-dotenv.config();
+const databaseURL = requireEnv("FIREBASE_DATABASE_URL");
 
 const serviceAccountPath = path.resolve(
   process.cwd(),
-  "serviceAccountKey.json",
+  process.env.GOOGLE_APPLICATION_CREDENTIALS || "serviceAccountKey.json",
 );
 
+if (!existsSync(serviceAccountPath)) {
+  throw new Error(
+    `Firebase service account key not found at ${serviceAccountPath}. ` +
+      "Put serviceAccountKey.json into apps/api or set GOOGLE_APPLICATION_CREDENTIALS to its path.",
+  );
+}
+
 admin.initializeApp({
-  credential: admin.credential.cert(require(serviceAccountPath)),
-  databaseURL: process.env.FIREBASE_DATABASE_URL,
+  credential: admin.credential.cert(serviceAccountPath),
+  databaseURL,
 });
 
 const db = admin.firestore();
