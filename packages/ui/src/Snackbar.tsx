@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useEffectEvent, type ReactNode } from "react";
 
 export type SnackbarStatus = "success" | "error" | "info";
 
@@ -19,14 +19,10 @@ export const Snackbar = ({
   onClose,
   action,
 }: SnackbarProps) => {
-  const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+  const onAutoDismiss = useEffectEvent(() => onClose());
 
   useEffect(() => {
-    const timeoutId = window.setTimeout(
-      () => onCloseRef.current(),
-      AUTO_DISMISS_MS,
-    );
+    const timeoutId = window.setTimeout(() => onAutoDismiss(), AUTO_DISMISS_MS);
     return () => window.clearTimeout(timeoutId);
   }, []);
 

@@ -18,7 +18,7 @@ export const config = [
       parserOptions: {
         requireConfigFile: false,
         babelOptions: {
-          presets: ["@babel/preset-typescript"],
+          presets: ["@babel/preset-react", "@babel/preset-typescript"],
         },
       },
     },
@@ -27,6 +27,25 @@ export const config = [
     },
     rules: {
       "turbo/no-undeclared-env-vars": "warn",
+    },
+  },
+  {
+    // `files` also makes ESLint pick up TypeScript, which it skips by default.
+    // Both rules misfire on types; `tsc` covers them. typescript-eslint is not
+    // an option until it supports TypeScript 7.
+    files: ["**/*.{ts,tsx}"],
+    rules: {
+      "no-undef": "off",
+      "no-unused-vars": "off",
+    },
+  },
+  {
+    // JSX parsing turns generic arrows (`<T>(x: T) => x`) into syntax errors.
+    files: ["**/*.ts"],
+    languageOptions: {
+      parserOptions: {
+        babelOptions: { presets: ["@babel/preset-typescript"] },
+      },
     },
   },
   {
