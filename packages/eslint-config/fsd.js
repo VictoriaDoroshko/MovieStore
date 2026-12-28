@@ -22,21 +22,46 @@ export const fsdConfig = [
         { type: "shared", pattern: "src/shared/*" },
       ],
       "boundaries/ignore": ["**/*.test.*", "**/*.spec.*"],
+      // Without this, extensionless .ts/.tsx imports do not resolve and
+      // violations pass silently.
+      "import/resolver": {
+        node: { extensions: [".js", ".jsx", ".ts", ".tsx"] },
+      },
     },
     rules: {
-      "boundaries/element-types": [
+      "boundaries/dependencies": [
         2,
         {
           default: "disallow",
-          rules: [
+          policies: [
             {
-              from: "app",
-              allow: ["widgets", "features", "entities", "shared"],
+              from: { element: { type: "app" } },
+              allow: {
+                to: {
+                  element: {
+                    types: ["widgets", "features", "entities", "shared"],
+                  },
+                },
+              },
             },
-            { from: "widgets", allow: ["features", "entities", "shared"] },
-            { from: "features", allow: ["entities", "shared"] },
-            { from: "entities", allow: ["shared"] },
-            { from: "shared", allow: ["shared"] },
+            {
+              from: { element: { type: "widgets" } },
+              allow: {
+                to: { element: { types: ["features", "entities", "shared"] } },
+              },
+            },
+            {
+              from: { element: { type: "features" } },
+              allow: { to: { element: { types: ["entities", "shared"] } } },
+            },
+            {
+              from: { element: { type: "entities" } },
+              allow: { to: { element: { type: "shared" } } },
+            },
+            {
+              from: { element: { type: "shared" } },
+              allow: { to: { element: { type: "shared" } } },
+            },
           ],
         },
       ],

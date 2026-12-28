@@ -11,7 +11,6 @@ const serviceAccountPath = path.resolve(
 );
 
 admin.initializeApp({
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   credential: admin.credential.cert(require(serviceAccountPath)),
   databaseURL: process.env.FIREBASE_DATABASE_URL,
 });
