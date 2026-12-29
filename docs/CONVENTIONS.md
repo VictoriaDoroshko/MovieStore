@@ -55,7 +55,16 @@ const form = useForm<Values>({ resolver: zodResolver(schema) });
 - Server Components by default. `"use client"` only when the component uses hooks, event handlers, or browser-only APIs.
 - Catalog list and movie page use ISR: `export const revalidate = 60`.
 - Browser-only third-party widgets (react-slick, charts) → `widgets/` with `dynamic(() => import(...), { ssr: false })`.
-- Root error boundary at `src/app/error.tsx`. Route-level boundaries only if a route has unique failure modes.
+- All pages live under `src/app/[locale]/`, which also holds the root layout, the error boundary (`error.tsx`) and `not-found.tsx`. Route-level boundaries only if a route has unique failure modes.
+- Every page and layout calls `setRequestLocale(locale)`, otherwise it is not rendered statically.
+
+## Languages (apps/web)
+
+`next-intl` with `en` (default), `uk` and `sk`. The locale is always in the URL.
+
+- Interface text goes to `shared/i18n/messages/{en,uk,sk}.json`. `en.json` is the reference: a test checks that the others have the same keys, and types reject unknown keys.
+- Import `Link`, `useRouter`, `usePathname` and `redirect` from `shared/i18n/navigation.ts`, not from `next/*`: they keep the locale.
+- Requests to the API pass the plain locale: `?language=uk`.
 
 ## Styles
 
