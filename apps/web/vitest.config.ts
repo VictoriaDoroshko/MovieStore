@@ -1,6 +1,8 @@
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
+  // Takes the @/ alias from tsconfig.json.
+  resolve: { tsconfigPaths: true },
   // tsconfig keeps JSX as is for Next.js, so the tests compile it themselves.
   oxc: { jsx: { runtime: "automatic" } },
   test: {

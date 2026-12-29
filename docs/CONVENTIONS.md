@@ -32,6 +32,8 @@ shared      framework-agnostic utilities (api base, ui primitives via @repo/ui, 
 
 Inside a slice, layout is `model/` (types, slices, hooks), `ui/` (React components), `api/` (RTK Query endpoints), `lib/` (pure helpers). Only `ui` and `api` are re-exported from the slice's `index.ts`.
 
+Imports in `apps/web` use the `@/` alias (`apps/web/src/`): `@/shared/i18n/navigation`, `@/features/theme/model/accent`. Never use `../` (ESLint rejects it), so a file can be moved without rewriting its imports. `./` is only for files in the same folder or below it: `./Header.module.scss`. The alias is defined once, in `apps/web/tsconfig.json`; Next.js, Vitest and ESLint read it from there.
+
 ## State management
 
 - Global state: Redux Toolkit. `makeStore` and `StoreProvider` live in `app/store/`, because the store imports the features' reducers and `shared` may not.

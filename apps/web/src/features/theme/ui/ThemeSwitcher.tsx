@@ -2,9 +2,9 @@
 
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { useIsMounted } from "../../../shared/lib/useIsMounted";
-import { ACCENTS } from "../model/accent";
-import { useAccent } from "../model/useAccent";
+import { useIsMounted } from "@/shared/lib/useIsMounted";
+import { ACCENTS } from "@/features/theme/model/accent";
+import { useAccent } from "@/features/theme/model/useAccent";
 import styles from "./ThemeSwitcher.module.scss";
 
 export function ThemeSwitcher() {
