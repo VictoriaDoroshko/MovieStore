@@ -3,9 +3,27 @@
     "title": "MovieStore",
     "description": "Online obchod s filmami"
   },
+  "Header": {
+    "catalog": "Katalóg",
+    "mainNav": "Hlavná navigácia"
+  },
+  "Footer": {
+    "demo": "Ukážkový obchod: ceny sú vymyslené a nákupy nie sú skutočné."
+  },
   "Catalog": {
     "title": "Katalóg filmov",
     "comingSoon": "Katalóg bude čoskoro k dispozícii."
+  },
+  "Theme": {
+    "appearance": "Vzhľad",
+    "toLight": "Prepnúť na svetlú tému",
+    "toDark": "Prepnúť na tmavú tému",
+    "accent": "Akcent: {name}",
+    "accents": {
+      "blue": "modrá",
+      "red": "červená",
+      "amber": "jantárová"
+    }
   },
   "Language": {
     "label": "Jazyk"

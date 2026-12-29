@@ -3,9 +3,27 @@
     "title": "MovieStore",
     "description": "Online movie store"
   },
+  "Header": {
+    "catalog": "Catalog",
+    "mainNav": "Main navigation"
+  },
+  "Footer": {
+    "demo": "Demo store: prices are made up and no real purchases are made."
+  },
   "Catalog": {
     "title": "Movie catalog",
     "comingSoon": "The catalog is coming soon."
+  },
+  "Theme": {
+    "appearance": "Appearance",
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme",
+    "accent": "Accent: {name}",
+    "accents": {
+      "blue": "blue",
+      "red": "red",
+      "amber": "amber"
+    }
   },
   "Language": {
     "label": "Language"

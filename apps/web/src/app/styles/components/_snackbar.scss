@@ -1,0 +1,31 @@
+.snackbar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 1000;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  max-width: calc(100vw - 48px);
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  color: var(--bg);
+  font-size: 14px;
+  transform: translateX(-50%);
+}
+
+.snackbar--success {
+  background: var(--success);
+}
+
+.snackbar--error {
+  background: var(--danger);
+}
+
+.snackbar--info {
+  background: var(--text);
+}
+
+.snackbar__action {
+  font-weight: 700;
+}

@@ -1,0 +1,19 @@
+.footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.inner {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 24px;
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 8px;
+  }
+}

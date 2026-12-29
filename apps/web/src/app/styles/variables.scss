@@ -1,0 +1,103 @@
+@use "sass:list";
+@use "sass:map";
+
+// Design tokens: theme (light/dark) x accent (blue/red/amber). Components take
+// colors only from var(--...). The theme and accent are the data-theme and
+// data-accent attributes on <html>; without them the page is light and blue.
+
+$themes: (
+  "light": (
+    "bg": #ffffff,
+    "surface": #f4f6f9,
+    "surface-2": #e6eaf0,
+    "text": #10141a,
+    "muted": #566070,
+    "line": #d9dee6,
+    "danger": #c4170c,
+    "success": #1a7f37,
+    "shadow": 0 4px 16px rgba(16, 20, 26, 0.08),
+  ),
+  "dark": (
+    "bg": #0f1319,
+    "surface": #181d26,
+    "surface-2": #222935,
+    "text": #f2f4f8,
+    "muted": #a3acba,
+    "line": #2a313c,
+    "danger": #ff8a80,
+    "success": #5bd68a,
+    "shadow": none,
+  ),
+);
+
+// accent, text on the accent, accent used as text on the page background.
+// The last one is darker for light amber, which is unreadable on white.
+$accents: (
+  "light": (
+    "blue": (
+      #2f5bff,
+      #ffffff,
+      #2f5bff,
+    ),
+    "red": (
+      #e50914,
+      #ffffff,
+      #e50914,
+    ),
+    "amber": (
+      #ff9900,
+      #10141a,
+      #b35c00,
+    ),
+  ),
+  "dark": (
+    "blue": (
+      #5b8cff,
+      #0b0f1a,
+      #5b8cff,
+    ),
+    "red": (
+      #e50914,
+      #ffffff,
+      #e50914,
+    ),
+    "amber": (
+      #ffa41c,
+      #0b0f1a,
+      #ffa41c,
+    ),
+  ),
+);
+
+@mixin theme($theme) {
+  color-scheme: #{$theme};
+  @each $name, $value in map.get($themes, $theme) {
+    --#{$name}: #{$value};
+  }
+}
+
+@mixin accent($theme, $accent) {
+  $colors: map.get($accents, $theme, $accent);
+  --accent: #{list.nth($colors, 1)};
+  --accent-text: #{list.nth($colors, 2)};
+  --accent-ink: #{list.nth($colors, 3)};
+}
+
+:root {
+  --radius: 8px;
+  @include theme("light");
+  @include accent("light", "blue");
+}
+
+:root[data-theme="dark"] {
+  @include theme("dark");
+  @include accent("dark", "blue");
+}
+
+@each $theme in "light", "dark" {
+  @each $accent in "blue", "red", "amber" {
+    :root[data-theme="#{$theme}"][data-accent="#{$accent}"] {
+      @include accent($theme, $accent);
+    }
+  }
+}

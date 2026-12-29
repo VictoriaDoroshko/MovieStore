@@ -14,6 +14,7 @@ pnpm --filter web test
 ## Structure
 
 - `src/app/[locale]/`: pages, layout, error and not-found pages for `/en`, `/uk` and `/sk`
+- `src/app/providers/`, `src/app/styles/`: theme provider, design tokens and global styles
 - `src/proxy.ts`: redirects a URL without a locale
 - `src/widgets/`, `src/features/`, `src/entities/`, `src/shared/`: the lower FSD layers
 

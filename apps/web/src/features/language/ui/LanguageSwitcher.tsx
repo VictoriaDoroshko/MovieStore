@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { getPathname, usePathname } from "../../../shared/i18n/navigation";
 import { routing, type AppLocale } from "../../../shared/i18n/routing";
+import styles from "./LanguageSwitcher.module.scss";
 
 /** Not translated: people look for the name of their own language. */
 const LANGUAGE_NAMES: Record<AppLocale, string> = {
@@ -25,11 +26,12 @@ export function LanguageSwitcher() {
   };
 
   return (
-    <label>
-      <span>{t("label")}</span>
+    <label className={styles.root}>
+      <span className={styles.label}>{t("label")}</span>
       <select
         value={locale}
         onChange={(event) => switchTo(event.target.value as AppLocale)}
+        className={styles.select}
       >
         {routing.locales.map((value) => (
           <option key={value} value={value} lang={value}>
