@@ -1,10 +1,22 @@
 import type { Metadata } from "next";
+import { Mulish } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
-import { LanguageSwitcher } from "../../features/language";
+import { ACCENT_INIT_SCRIPT } from "../../features/theme";
 import { routing } from "../../shared/i18n/routing";
+import { Footer } from "../../widgets/footer";
+import { Header } from "../../widgets/header";
+import { ThemeProvider } from "../providers/ThemeProvider";
+import "../styles/globals.scss";
+
+const mulish = Mulish({
+  // latin-ext covers Slovak letters such as č, ľ and š.
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  variable: "--font-mulish",
+  display: "swap",
+});
 
 interface LayoutProps {
   children: ReactNode;
@@ -30,13 +42,18 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   setRequestLocale(locale);
 
   return (
-    <html lang={locale}>
+    // The theme and accent scripts change <html> before hydration on purpose.
+    <html lang={locale} className={mulish.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: ACCENT_INIT_SCRIPT }} />
+      </head>
       <body>
         <NextIntlClientProvider>
-          <header>
-            <LanguageSwitcher />
-          </header>
-          {children}
+          <ThemeProvider>
+            <Header />
+            {children}
+            <Footer />
+          </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>

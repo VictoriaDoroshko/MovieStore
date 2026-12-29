@@ -68,7 +68,10 @@ const form = useForm<Values>({ resolver: zodResolver(schema) });
 
 ## Styles
 
-SCSS. Global tokens (colors, spacing, typography, breakpoints) in `src/app/styles/variables.scss`, imported by `src/app/styles/globals.scss`. Component styles colocated as `<Component>.module.scss`. No inline styles outside of one-off runtime values (chart dimensions, etc.).
+SCSS. Design tokens in `src/app/styles/variables.scss`, imported by `src/app/styles/globals.scss`. Component styles colocated as `<Component>.module.scss`. No inline styles outside of one-off runtime values (chart dimensions, etc.).
+
+- Colors come only from CSS variables (`var(--text)`, `var(--accent)`). `data-theme` (light/dark) and `data-accent` (blue/red/amber) on `<html>` switch their values. For text in the accent color use `--accent-ink`, which stays readable on the page background.
+- `@repo/ui` ships class names without CSS. Their styles are global, in `src/app/styles/components/`.
 
 ## Commits
 

@@ -16,10 +16,10 @@ variables.scss    colors, spacing, typography, breakpoints — CSS custom proper
 globals.scss      resets, body defaults, imports variables.scss
 ```
 
-Imported once in `src/app/layout.tsx`:
+Imported once in `src/app/[locale]/layout.tsx`:
 
 ```ts
-import "./styles/globals.scss";
+import "../styles/globals.scss";
 ```
 
 ## Component modules
