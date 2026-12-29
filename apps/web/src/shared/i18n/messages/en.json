@@ -1,0 +1,21 @@
+{
+  "Meta": {
+    "title": "MovieStore",
+    "description": "Online movie store"
+  },
+  "Catalog": {
+    "title": "Movie catalog",
+    "comingSoon": "The catalog is coming soon."
+  },
+  "Language": {
+    "label": "Language"
+  },
+  "Error": {
+    "title": "Something went wrong",
+    "retry": "Try again"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "backToCatalog": "Back to the catalog"
+  }
+}

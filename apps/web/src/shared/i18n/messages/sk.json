@@ -1,0 +1,21 @@
+{
+  "Meta": {
+    "title": "MovieStore",
+    "description": "Online obchod s filmami"
+  },
+  "Catalog": {
+    "title": "Katalóg filmov",
+    "comingSoon": "Katalóg bude čoskoro k dispozícii."
+  },
+  "Language": {
+    "label": "Jazyk"
+  },
+  "Error": {
+    "title": "Niečo sa pokazilo",
+    "retry": "Skúsiť znova"
+  },
+  "NotFound": {
+    "title": "Stránka sa nenašla",
+    "backToCatalog": "Späť do katalógu"
+  }
+}
