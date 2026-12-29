@@ -34,10 +34,11 @@ Inside a slice, layout is `model/` (types, slices, hooks), `ui/` (React componen
 
 ## State management
 
-- Global state: Redux Toolkit. Store in `shared/store/store.ts`.
+- Global state: Redux Toolkit. `makeStore` and `StoreProvider` live in `app/store/`, because the store imports the features' reducers and `shared` may not.
+- Typed hooks (`useAppDispatch`, `useAppSelector`) live in `shared/store/hooks.ts`. They do not know `RootState`: a selector in `model/selectors.ts` types only the part of the state it reads, e.g. `(state: { cartUi: CartUiState }) => …`.
 - Async state: RTK Query. One API per feature (`features/<slice>/api/<slice>Api.ts`), split from `shared/api/baseApi.ts`.
 - Cache invalidation: tags. Mutations call `invalidatesTags`, queries declare `providesTags`.
-- Persist: `redux-persist`, whitelist `cart` only. Never persist `rtk-query` or `notifications`.
+- Persist: only the cart id, a string in `localStorage` (`shared/lib/cartId.ts`, read with `useCartId`). The cart itself lives on the server. No `redux-persist`.
 - Optimistic updates for mutations that touch cart or checkout. Rollback on `onQueryStarted` rejection.
 
 ## Forms

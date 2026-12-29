@@ -9,6 +9,7 @@ import { routing } from "../../shared/i18n/routing";
 import { Footer } from "../../widgets/footer";
 import { Header } from "../../widgets/header";
 import { ThemeProvider } from "../providers/ThemeProvider";
+import { StoreProvider } from "../store/StoreProvider";
 import "../styles/globals.scss";
 
 const mulish = Mulish({
@@ -50,9 +51,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       <body>
         <NextIntlClientProvider>
           <ThemeProvider>
-            <Header />
-            {children}
-            <Footer />
+            <StoreProvider>
+              <Header />
+              {children}
+              <Footer />
+            </StoreProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
