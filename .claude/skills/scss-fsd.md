@@ -19,7 +19,7 @@ globals.scss      resets, body defaults, imports variables.scss
 Imported once in `src/app/[locale]/layout.tsx`:
 
 ```ts
-import "../styles/globals.scss";
+import "@/app/styles/globals.scss";
 ```
 
 ## Component modules

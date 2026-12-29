@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { env } from "../config/env";
+import { env } from "@/shared/config/env";
 
 /** The only RTK Query API. Features add endpoints with `injectEndpoints`. */
 export const baseApi = createApi({

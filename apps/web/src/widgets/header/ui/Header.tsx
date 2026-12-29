@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
-import { LanguageSwitcher } from "../../../features/language";
-import { ThemeSwitcher } from "../../../features/theme";
-import { Link } from "../../../shared/i18n/navigation";
+import { LanguageSwitcher } from "@/features/language";
+import { ThemeSwitcher } from "@/features/theme";
+import { Link } from "@/shared/i18n/navigation";
 import styles from "./Header.module.scss";
 
 export function Header() {

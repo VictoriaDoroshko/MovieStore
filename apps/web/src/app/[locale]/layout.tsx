@@ -4,13 +4,13 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
-import { ACCENT_INIT_SCRIPT } from "../../features/theme";
-import { routing } from "../../shared/i18n/routing";
-import { Footer } from "../../widgets/footer";
-import { Header } from "../../widgets/header";
-import { ThemeProvider } from "../providers/ThemeProvider";
-import { StoreProvider } from "../store/StoreProvider";
-import "../styles/globals.scss";
+import { ACCENT_INIT_SCRIPT } from "@/features/theme";
+import { routing } from "@/shared/i18n/routing";
+import { Footer } from "@/widgets/footer";
+import { Header } from "@/widgets/header";
+import { ThemeProvider } from "@/app/providers/ThemeProvider";
+import { StoreProvider } from "@/app/store/StoreProvider";
+import "@/app/styles/globals.scss";
 
 const mulish = Mulish({
   // latin-ext covers Slovak letters such as č, ľ and š.

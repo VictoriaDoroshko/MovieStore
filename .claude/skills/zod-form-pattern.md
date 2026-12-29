@@ -28,8 +28,8 @@ Form uses `zodResolver`:
 "use client";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { checkoutSchema, type CheckoutValues } from "../model/checkoutSchema";
-import { useCreateOrderMutation } from "../api/checkoutApi";
+import { checkoutSchema, type CheckoutValues } from "@/features/checkout/model/checkoutSchema";
+import { useCreateOrderMutation } from "@/features/checkout/api/checkoutApi";
 
 export const CheckoutForm = () => {
   const form = useForm<CheckoutValues>({ resolver: zodResolver(checkoutSchema), mode: "onChange" });

@@ -3,7 +3,7 @@ import {
   closeDrawer,
   openDrawer,
   selectIsCartDrawerOpen,
-} from "../../features/cart";
+} from "@/features/cart";
 import { makeStore } from "./store";
 
 describe("makeStore", () => {

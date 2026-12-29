@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import boundaries from "eslint-plugin-boundaries";
 
 /**
@@ -22,10 +23,13 @@ export const fsdConfig = [
         { type: "shared", pattern: "src/shared/*" },
       ],
       "boundaries/ignore": ["**/*.test.*", "**/*.spec.*"],
-      // Without this, extensionless .ts/.tsx imports do not resolve and
-      // violations pass silently.
+      // Resolves extensionless .ts/.tsx imports and the aliases from the
+      // app's tsconfig.json. Without it violations pass silently. The full
+      // path is needed because the app does not depend on the resolver.
       "import/resolver": {
-        node: { extensions: [".js", ".jsx", ".ts", ".tsx"] },
+        [fileURLToPath(
+          import.meta.resolve("eslint-import-resolver-typescript"),
+        )]: {},
       },
     },
     rules: {
@@ -66,6 +70,17 @@ export const fsdConfig = [
         },
       ],
       "boundaries/no-unknown-files": 0,
+      "no-restricted-imports": [
+        2,
+        {
+          patterns: [
+            {
+              regex: "^\\.\\.(/|$)",
+              message: "Use the @/ alias, so that the file can be moved.",
+            },
+          ],
+        },
+      ],
     },
   },
 ];
