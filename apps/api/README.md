@@ -19,16 +19,28 @@ All endpoints accept `language=uk|en|sk` (default `uk`). Invalid parameters retu
 
 Prices are made up by the server from the movie's age: this is a demo shop.
 
-## Old shop, cart and orders
+## Cart
+
+`movieId` is a TMDB id. The server looks up the title and price itself and stores them in the cart. Every endpoint returns the cart: `{ cartId, items: [{ movieId, title, posterUrl, unitPrice, quantity }], totalAmount }`.
+
+- `POST /cart?language=uk` — body `{ cartId, movieId }`, adds one copy; `language` sets the language of the stored title
+- `GET  /cart/:cartId` — read a cart; an unknown cart is empty
+- `DELETE /cart/:cartId/:movieId` — remove one copy
+- `DELETE /cart/:cartId` — clear the cart
+
+## Orders
+
+`POST /orders` turns a cart into an order and deletes the cart. Items and the total come from the stored cart; prices in the request are ignored.
+
+- Header `Idempotency-Key: <uuid>` is required. Repeating a request with the same key returns the same order with 200 instead of 201.
+- Body: `{ cartId, customer: { firstName, lastName, phoneNumber, email } }`
+- Response: `{ orderId }`
+
+## Old shop
 
 - `GET  /movies` — all movies
 - `GET  /movies/:slug/movie` — one movie by slug
 - `GET  /categories` — all categories
 - `GET  /categories/:slug/movies` — movies in a category
-- `POST /cart` — add item to cart
-- `GET  /cart/:cartId` — read a cart
-- `DELETE /cart/:cartId` — delete a cart
-- `DELETE /cart/:cartId/:movieId` — remove one item
-- `POST /orders` — create an order
 
 Default port: 5001 (override with `PORT`).

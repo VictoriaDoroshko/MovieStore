@@ -1,33 +1,22 @@
-import type { NextFunction, Request, Response } from "express";
-import { HttpError } from "../lib/httpError";
+import type { Request } from "express";
+import {
+  badRequest,
+  parseLanguage,
+  parseMovieId,
+  parsePositiveInt,
+} from "../lib/parse";
+import { respond } from "../middlewares/respond";
 import {
   getGenres,
   getMovie,
   getMovies,
   getTrending,
-  isLanguage,
   MAX_PAGE,
   MOVIE_LISTS,
-  type Language,
   type MovieSearch,
 } from "../services/tmdb";
 
-const DEFAULT_LANGUAGE: Language = "uk";
 const MAX_QUERY_LENGTH = 100;
-
-const badRequest = (code: string, message: string) =>
-  new HttpError(400, code, message);
-
-const parsePositiveInt = (value: unknown): number | null =>
-  typeof value === "string" && /^[1-9]\d{0,8}$/.test(value)
-    ? Number(value)
-    : null;
-
-const parseLanguage = (value: unknown): Language => {
-  if (value === undefined) return DEFAULT_LANGUAGE;
-  if (isLanguage(value)) return value;
-  throw badRequest("invalid_language", "language must be uk, en or sk.");
-};
 
 const parsePage = (value: unknown): number => {
   if (value === undefined) return 1;
@@ -69,17 +58,6 @@ const parseSearch = ({ list, genre, query }: Request["query"]): MovieSearch => {
   );
 };
 
-/** Sends the result as JSON and passes any error to the error middleware. */
-const respond =
-  (load: (req: Request) => Promise<unknown>) =>
-  async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try {
-      res.json(await load(req));
-    } catch (error) {
-      next(error);
-    }
-  };
-
 export const listTrending = respond(async (req) =>
   getTrending(parseLanguage(req.query.language)),
 );
@@ -96,10 +74,6 @@ export const listGenres = respond(async (req) =>
   getGenres(parseLanguage(req.query.language)),
 );
 
-export const showMovie = respond(async (req) => {
-  const id = parsePositiveInt(req.params.id);
-  if (id === null) {
-    throw badRequest("invalid_id", "id must be a numeric TMDB movie id.");
-  }
-  return getMovie(id, parseLanguage(req.query.language));
-});
+export const showMovie = respond(async (req) =>
+  getMovie(parseMovieId(req.params.id), parseLanguage(req.query.language)),
+);

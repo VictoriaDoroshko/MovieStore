@@ -1,20 +1,15 @@
-export interface Movie {
-  id: string;
-  name: string;
-  description: string;
-  price: number;
-  discountedPrice: number;
-  categoryId: string;
-  imageUrl: string[];
-  slug: string;
-}
-
-export interface CartItem extends Movie {
+/** A snapshot of the movie, written only by the server, so it can be trusted. */
+export interface CartItem {
+  /** TMDB id. */
+  movieId: number;
+  title: string;
+  posterUrl: string | null;
+  unitPrice: number;
   quantity: number;
 }
 
 export interface Cart {
   cartId: string;
   items: CartItem[];
-  totalAmount?: number;
+  totalAmount: number;
 }

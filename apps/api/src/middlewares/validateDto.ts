@@ -1,23 +1,44 @@
-import { plainToInstance } from "class-transformer";
-import { validate } from "class-validator";
-import { Request, Response, NextFunction } from "express";
+import { plainToInstance, type ClassConstructor } from "class-transformer";
+import { validate, type ValidationError } from "class-validator";
+import type { NextFunction, Request, Response } from "express";
 
-export default function validateDto(dtoClass: any) {
-  return (req: Request, res: Response, next: NextFunction) => {
-    const dtoInstance = plainToInstance(dtoClass, req.body);
+/** Lists nested errors with their full path, e.g. `customer.email`. */
+const flatten = (
+  errors: ValidationError[],
+  parent = "",
+): { property: string; constraints: Record<string, string> }[] =>
+  errors.flatMap(({ property, constraints, children }) => {
+    const path = `${parent}${property}`;
+    return [
+      ...(constraints ? [{ property: path, constraints }] : []),
+      ...flatten(children ?? [], `${path}.`),
+    ];
+  });
 
-    validate(dtoInstance).then((errors) => {
+/** Replaces `req.body` with a validated DTO, without fields unknown to it. */
+export default function validateDto<T extends object>(
+  dtoClass: ClassConstructor<T>,
+) {
+  return async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    try {
+      const dto = plainToInstance(dtoClass, req.body as object);
+      const errors = await validate(dto, { whitelist: true });
       if (errors.length > 0) {
         res.status(400).json({
+          error: "validation_failed",
           message: "Validation failed",
-          errors: errors.map((err) => ({
-            property: err.property,
-            constraints: err.constraints,
-          })),
+          errors: flatten(errors),
         });
-      } else {
-        next();
+        return;
       }
-    });
+      req.body = dto;
+      next();
+    } catch (error) {
+      next(error);
+    }
   };
 }
