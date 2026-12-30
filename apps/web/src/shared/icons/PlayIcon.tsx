@@ -1,0 +1,13 @@
+export function PlayIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="currentColor"
+    >
+      <path d="M4 2l10 6-10 6z" />
+    </svg>
+  );
+}

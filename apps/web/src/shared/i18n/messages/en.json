@@ -17,6 +17,14 @@
     "popular": "Popular",
     "topRated": "Top rated"
   },
+  "Hero": {
+    "label": "Trending movies",
+    "previous": "Previous movie",
+    "next": "Next movie",
+    "pause": "Pause",
+    "play": "Play",
+    "show": "Show {title}"
+  },
   "Movie": {
     "rating": "Rating: {value}"
   },

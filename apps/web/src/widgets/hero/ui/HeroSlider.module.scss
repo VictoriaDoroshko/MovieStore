@@ -1,0 +1,217 @@
+// The text lies on a dark picture, so it is white in both themes.
+.root {
+  --meta-color: #fff;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 400px;
+  max-height: 80svh;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+
+.slides {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// The slides lie on top of each other and fade.
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s;
+
+  &[data-current="true"] {
+    opacity: 1;
+  }
+
+  // Keeps the text readable on a bright picture.
+  &::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top right,
+      rgb(0 0 0 / 0.85),
+      rgb(0 0 0 / 0) 65%
+    );
+    content: "";
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.picture {
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.content {
+  position: absolute;
+  bottom: 72px;
+  left: var(--gutter);
+  z-index: 1;
+  width: min(440px, 100% - 2 * var(--gutter));
+}
+
+.title {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: clamp(100px, 13vw, 200px);
+  margin: 0 0 16px;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.1;
+
+  img {
+    object-fit: contain;
+    object-position: left bottom;
+  }
+}
+
+.price {
+  margin: 8px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.arrow,
+.control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline-color: #fff;
+    outline-offset: -2px;
+  }
+}
+
+.arrow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: max(var(--gutter), 48px);
+
+  svg {
+    filter: drop-shadow(0 0 4px rgb(0 0 0 / 0.6));
+    transition: transform 0.2s;
+  }
+
+  &:hover svg {
+    transform: scale(1.25);
+  }
+
+  // Touch screens swipe.
+  @media (hover: none) {
+    display: none;
+  }
+}
+
+.previous {
+  left: 0;
+}
+
+.next {
+  right: 0;
+}
+
+.controls {
+  position: absolute;
+  right: 0;
+  bottom: 16px;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  // Lets clicks between the dots reach the arrows.
+  pointer-events: none;
+}
+
+.control {
+  width: 32px;
+  height: 32px;
+  pointer-events: auto;
+}
+
+.toggle {
+  position: relative;
+
+  // The tooltip.
+  &::after {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    padding: 6px 10px;
+    border-radius: var(--radius);
+    background: rgb(0 0 0 / 0.8);
+    font:
+      600 13px/1.2 var(--font-mulish),
+      system-ui,
+      sans-serif;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-50%);
+    transition: opacity 0.15s;
+    pointer-events: none;
+    content: attr(aria-label);
+  }
+
+  &:focus-visible::after {
+    opacity: 1;
+  }
+
+  // A touch would leave the tooltip on the screen.
+  @media (hover: hover) {
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+}
+
+// A wide dot for the current slide, medium ones next to it, small ones further.
+.dot {
+  width: 24px;
+
+  &::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 5px;
+    background: rgb(255 255 255 / 0.5);
+    transition:
+      width 0.3s,
+      height 0.3s,
+      background-color 0.3s;
+    content: "";
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &:has(+ [aria-current="true"])::before,
+  &[aria-current="true"] + &::before {
+    width: 10px;
+    height: 10px;
+  }
+
+  &[aria-current="true"] {
+    width: 34px;
+
+    &::before {
+      width: 20px;
+      height: 10px;
+      background: #fff;
+    }
+  }
+}

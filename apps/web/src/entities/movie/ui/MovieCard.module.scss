@@ -50,9 +50,8 @@
 .placeholder {
   position: absolute;
   inset: 0;
-  width: 48px;
-  height: 48px;
-  margin: auto;
+  display: grid;
+  place-items: center;
   color: var(--muted);
   opacity: 0.6;
 }
@@ -64,14 +63,6 @@
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.meta {
-  display: flex;
-  gap: 12px;
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
 }
 
 .price {
