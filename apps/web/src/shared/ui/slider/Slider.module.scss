@@ -1,0 +1,71 @@
+.root {
+  position: relative;
+}
+
+.list {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+
+  > li {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
+.arrow {
+  position: absolute;
+  // The parent can move the arrows, e.g. to the middle of the pictures.
+  top: var(--slider-arrow-top, 50%);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity 0.2s;
+
+  &:hover {
+    background: var(--surface-2);
+  }
+
+  &[aria-disabled="true"] {
+    opacity: 0;
+    pointer-events: none;
+
+    &:focus-visible {
+      opacity: 0.5;
+    }
+  }
+
+  // Touch screens scroll with a finger.
+  @media (hover: none) {
+    display: none;
+  }
+}
+
+.previous {
+  left: -22px;
+}
+
+.next {
+  right: -22px;
+}
