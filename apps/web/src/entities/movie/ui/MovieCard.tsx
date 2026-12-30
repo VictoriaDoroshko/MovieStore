@@ -4,6 +4,10 @@ import type { MovieSummary } from "@/entities/movie/model/types";
 import { formatPrice } from "@/shared/lib/formatPrice";
 import styles from "./MovieCard.module.scss";
 
+// How wide a card is in a slider, see --items in Slider.module.scss.
+const PICTURE_SIZES =
+  "(min-width: 1800px) 16vw, (min-width: 1200px) 20vw, (min-width: 900px) 25vw, (min-width: 600px) 33vw, 75vw";
+
 export function MovieCard({ movie }: { movie: MovieSummary }) {
   const t = useTranslations("Movie");
   const locale = useLocale();
@@ -11,11 +15,11 @@ export function MovieCard({ movie }: { movie: MovieSummary }) {
   const imageUrl = movie.backdropUrl ?? movie.posterUrl;
 
   return (
-    <article className={styles.card}>
+    <article>
       <div className={styles.frame}>
         {imageUrl ? (
           // The title is right below, so the picture needs no text.
-          <Image src={imageUrl} alt="" fill sizes="280px" />
+          <Image src={imageUrl} alt="" fill sizes={PICTURE_SIZES} />
         ) : (
           <svg
             className={styles.placeholder}

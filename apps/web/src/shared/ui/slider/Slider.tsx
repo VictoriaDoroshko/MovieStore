@@ -7,11 +7,14 @@ import styles from "./Slider.module.scss";
 interface SliderProps {
   /** Id of the heading that names the list. */
   labelledBy: string;
-  /** `<li>` elements of equal width. */
+  /** `<li>` elements. The slider sets their width. */
   children: ReactNode;
 }
 
-/** A native scrolling list, so touch and trackpads work without any code. */
+/**
+ * A native scrolling list, so touch and trackpads work without any code. It
+ * spans the whole page: items start at the content edge and run off the screen.
+ */
 export function Slider({ labelledBy, children }: SliderProps) {
   const t = useTranslations("Slider");
   const listRef = useRef<HTMLUListElement>(null);
@@ -48,8 +51,12 @@ export function Slider({ labelledBy, children }: SliderProps) {
     if (!list || !first || !second) return;
 
     // Only whole items, so that a cut-off one is fully visible on the next page.
-    const itemWidth = second.offsetLeft - first.offsetLeft;
-    const visibleItems = Math.max(1, Math.floor(list.clientWidth / itemWidth));
+    const { left, width } = first.getBoundingClientRect();
+    const itemWidth = second.getBoundingClientRect().left - left;
+    const contentWidth = list.clientWidth - 2 * first.offsetLeft;
+    const fitting = (contentWidth + itemWidth - width) / itemWidth;
+    // The widths are fractional: 4.999 items are 5.
+    const visibleItems = Math.max(1, Math.floor(fitting + 0.01));
     list.scrollBy({ left: direction * visibleItems * itemWidth });
   };
 
@@ -64,8 +71,8 @@ export function Slider({ labelledBy, children }: SliderProps) {
     >
       <svg
         aria-hidden="true"
-        width="20"
-        height="20"
+        width="36"
+        height="36"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

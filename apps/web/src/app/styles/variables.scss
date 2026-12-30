@@ -85,6 +85,11 @@ $accents: (
 
 :root {
   --radius: 8px;
+  // The space between the content and the screen edge, on every page.
+  --gutter: 24px;
+  @media (min-width: 900px) {
+    --gutter: 72px;
+  }
   @include theme("light");
   @include accent("light", "blue");
 }

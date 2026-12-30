@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import { getMovieRows } from "@/widgets/movie-rows/model/getMovieRows";
 import { MovieRow } from "./MovieRow";
+import styles from "./MovieRows.module.scss";
 
 /**
  * On a running site an error must reach Next.js: it then keeps serving the last
@@ -21,7 +22,7 @@ export async function MovieRows() {
     return null;
   });
 
-  if (!rows) return <p>{t("unavailable")}</p>;
+  if (!rows) return <p className={styles.message}>{t("unavailable")}</p>;
 
   return rows.map(({ key, title, movies }) => (
     <MovieRow
