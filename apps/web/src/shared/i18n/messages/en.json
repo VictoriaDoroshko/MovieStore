@@ -12,7 +12,12 @@
   },
   "Catalog": {
     "title": "Movie catalog",
-    "comingSoon": "The catalog is coming soon."
+    "unavailable": "The catalog is unavailable right now. Please try again later.",
+    "popular": "Popular",
+    "topRated": "Top rated"
+  },
+  "Movie": {
+    "rating": "Rating: {value}"
   },
   "Theme": {
     "appearance": "Appearance",
@@ -35,5 +40,9 @@
   "NotFound": {
     "title": "Page not found",
     "backToCatalog": "Back to the catalog"
+  },
+  "Slider": {
+    "previous": "Scroll back",
+    "next": "Scroll forward"
   }
 }

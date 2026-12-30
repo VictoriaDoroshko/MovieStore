@@ -1,5 +1,8 @@
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { MovieRows } from "@/widgets/movie-rows";
+
+export const revalidate = 60;
 
 export default async function CatalogPage({
   params,
@@ -13,7 +16,7 @@ export default async function CatalogPage({
   return (
     <main className="container">
       <h1>{t("title")}</h1>
-      <p>{t("comingSoon")}</p>
+      <MovieRows />
     </main>
   );
 }

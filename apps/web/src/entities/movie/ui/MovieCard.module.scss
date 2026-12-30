@@ -1,0 +1,47 @@
+.card {
+  width: 280px;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  width: 48px;
+  height: 48px;
+  margin: auto;
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+.title {
+  margin: 12px 0 4px;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.price {
+  margin: 4px 0 0;
+  font-weight: 700;
+}

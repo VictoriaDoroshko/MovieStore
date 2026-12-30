@@ -12,7 +12,12 @@
   },
   "Catalog": {
     "title": "Katalóg filmov",
-    "comingSoon": "Katalóg bude čoskoro k dispozícii."
+    "unavailable": "Katalóg je momentálne nedostupný. Skúste to neskôr.",
+    "popular": "Populárne",
+    "topRated": "Najlepšie hodnotené"
+  },
+  "Movie": {
+    "rating": "Hodnotenie: {value}"
   },
   "Theme": {
     "appearance": "Vzhľad",
@@ -35,5 +40,9 @@
   "NotFound": {
     "title": "Stránka sa nenašla",
     "backToCatalog": "Späť do katalógu"
+  },
+  "Slider": {
+    "previous": "Posunúť späť",
+    "next": "Posunúť ďalej"
   }
 }
