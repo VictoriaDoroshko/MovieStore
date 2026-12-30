@@ -13,6 +13,7 @@
   "Catalog": {
     "title": "Katalóg filmov",
     "unavailable": "Katalóg je momentálne nedostupný. Skúste to neskôr.",
+    "topTen": "Top 10 týždňa",
     "popular": "Populárne",
     "topRated": "Najlepšie hodnotené"
   },

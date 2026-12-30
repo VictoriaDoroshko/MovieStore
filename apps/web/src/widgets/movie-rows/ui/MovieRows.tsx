@@ -24,11 +24,12 @@ export async function MovieRows() {
 
   if (!rows) return <p className={styles.message}>{t("unavailable")}</p>;
 
-  return rows.map(({ key, title, movies }) => (
+  return rows.map(({ key, title, movies, isRanked }) => (
     <MovieRow
       key={key}
       title={"list" in title ? t(title.list) : title.genre}
       movies={movies}
+      isRanked={isRanked}
     />
   ));
 }

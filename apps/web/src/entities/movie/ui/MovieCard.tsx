@@ -15,7 +15,7 @@ export function MovieCard({ movie }: { movie: MovieSummary }) {
   const imageUrl = movie.backdropUrl ?? movie.posterUrl;
 
   return (
-    <article>
+    <article className={styles.card}>
       <div className={styles.frame}>
         {imageUrl ? (
           // The title is right below, so the pictures need no text.

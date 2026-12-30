@@ -6,6 +6,7 @@
     (100cqw - 2 * var(--gutter) - (var(--items) - 1) * var(--gap)) /
       var(--items)
   );
+  --picture-width: var(--item-width);
   position: relative;
   container-type: inline-size;
 
@@ -23,11 +24,31 @@
   }
 }
 
+// Room for a large number to the left of each picture.
+.ranked {
+  --items: 1.15;
+  --picture-width: calc(var(--item-width) * 0.78);
+
+  @media (min-width: 600px) {
+    --items: 2;
+  }
+  @media (min-width: 900px) {
+    --items: 3;
+  }
+  @media (min-width: 1200px) {
+    --items: 4;
+  }
+  @media (min-width: 1800px) {
+    --items: 5;
+  }
+}
+
 .list {
   display: flex;
   gap: var(--gap);
-  margin: 0;
-  padding: 0 var(--gutter);
+  // Room for a picture that grows on hover: the list cuts off what sticks out.
+  margin: -12px 0 0;
+  padding: 12px var(--gutter) 0;
   overflow-x: auto;
   list-style: none;
   scroll-behavior: smooth;
@@ -49,9 +70,9 @@
   @media (hover: hover) {
     mask-image: linear-gradient(
       to right,
-      rgb(0 0 0 / 0.4) var(--gutter),
-      #000 var(--gutter) calc(100% - var(--gutter)),
-      rgb(0 0 0 / 0.4) calc(100% - var(--gutter))
+      rgb(0 0 0 / 0.4) calc(var(--gutter) - 12px),
+      #000 calc(var(--gutter) - 12px) calc(100% - var(--gutter) + 12px),
+      rgb(0 0 0 / 0.4) calc(100% - var(--gutter) + 12px)
     );
   }
 }
@@ -66,7 +87,7 @@
   align-items: center;
   justify-content: center;
   width: max(calc(var(--gutter) - var(--gap)), 48px);
-  height: calc(var(--item-width) * 9 / 16);
+  height: calc(var(--picture-width) * 9 / 16);
   padding: 0;
   border: 0;
   background: none;

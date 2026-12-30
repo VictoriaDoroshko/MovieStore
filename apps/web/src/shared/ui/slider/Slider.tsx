@@ -7,6 +7,8 @@ import styles from "./Slider.module.scss";
 interface SliderProps {
   /** Id of the heading that names the list. */
   labelledBy: string;
+  /** Makes the items wider, with room for a number next to each picture. */
+  isRanked?: boolean;
   /** `<li>` elements. The slider sets their width. */
   children: ReactNode;
 }
@@ -15,7 +17,11 @@ interface SliderProps {
  * A native scrolling list, so touch and trackpads work without any code. It
  * spans the whole page: items start at the content edge and run off the screen.
  */
-export function Slider({ labelledBy, children }: SliderProps) {
+export function Slider({
+  labelledBy,
+  isRanked = false,
+  children,
+}: SliderProps) {
   const t = useTranslations("Slider");
   const listRef = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ atStart: true, atEnd: false });
@@ -86,7 +92,7 @@ export function Slider({ labelledBy, children }: SliderProps) {
   );
 
   return (
-    <div className={styles.root}>
+    <div className={`${styles.root} ${isRanked ? styles.ranked : ""}`}>
       {arrow(-1, t("previous"), edges.atStart)}
       <ul ref={listRef} className={styles.list} aria-labelledby={labelledBy}>
         {children}
