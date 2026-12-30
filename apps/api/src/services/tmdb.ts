@@ -155,7 +155,8 @@ type MovieBase = Omit<MovieSummaryDto, "logoUrl">;
 
 const toMovieBase = (movie: TmdbMovie): MovieBase => {
   const title = movie.title || movie.original_title || "";
-  const titleSlug = slugify(title);
+  // The original title, so that the slug is the same in every language.
+  const titleSlug = slugify(movie.original_title ?? "");
   const year = Number(movie.release_date?.slice(0, 4)) || null;
   return {
     id: movie.id,

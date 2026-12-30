@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { ACCENT_INIT_SCRIPT } from "@/features/theme";
+import { env } from "@/shared/config/env";
 import { routing } from "@/shared/i18n/routing";
 import { Footer } from "@/widgets/footer";
 import { Header } from "@/widgets/header";
@@ -36,6 +37,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "Meta" });
   const title = t("title");
   return {
+    metadataBase: new URL(env.siteUrl),
     // A page sets only its own name, and the template adds the store.
     title: { default: title, template: `%s | ${title}` },
     description: t("description"),

@@ -22,7 +22,7 @@ export const getMovies = (language: string, filter: MovieFilter) =>
 
 /**
  * Null if there is no such movie. `slug` is the last part of the page address:
- * only the number at its start matters, so a title in another language works.
+ * only the number at its start matters, so an old or shortened address works.
  */
 export const getMovie = cache(
   async (language: string, slug: string): Promise<MovieDetails | null> => {
