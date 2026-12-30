@@ -17,6 +17,14 @@
     "popular": "Populárne",
     "topRated": "Najlepšie hodnotené"
   },
+  "Hero": {
+    "label": "Trendy filmy",
+    "previous": "Predchádzajúci film",
+    "next": "Ďalší film",
+    "pause": "Pozastaviť",
+    "play": "Prehrať",
+    "show": "Zobraziť „{title}“"
+  },
   "Movie": {
     "rating": "Hodnotenie: {value}"
   },

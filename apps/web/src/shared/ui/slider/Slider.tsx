@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowIcon } from "@/shared/icons";
 import styles from "./Slider.module.scss";
 
 interface SliderProps {
@@ -75,19 +76,7 @@ export function Slider({
       aria-disabled={isDisabled}
       onClick={() => scrollPage(direction)}
     >
-      <svg
-        aria-hidden="true"
-        width="36"
-        height="36"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d={direction === 1 ? "M9 5l7 7-7 7" : "M15 5l-7 7 7 7"} />
-      </svg>
+      <ArrowIcon direction={direction} />
     </button>
   );
 
