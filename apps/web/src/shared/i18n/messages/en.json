@@ -23,10 +23,12 @@
     "next": "Next movie",
     "pause": "Pause",
     "play": "Play",
-    "show": "Show {title}"
+    "show": "Show {title}",
+    "details": "Details"
   },
   "Movie": {
-    "rating": "Rating: {value}"
+    "rating": "Rating: {value}",
+    "runtime": "{hours, plural, =0 {} other {# h }}{minutes} min"
   },
   "Theme": {
     "appearance": "Appearance",

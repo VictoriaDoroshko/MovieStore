@@ -23,10 +23,12 @@
     "next": "Ďalší film",
     "pause": "Pozastaviť",
     "play": "Prehrať",
-    "show": "Zobraziť „{title}“"
+    "show": "Zobraziť „{title}“",
+    "details": "Viac informácií"
   },
   "Movie": {
-    "rating": "Hodnotenie: {value}"
+    "rating": "Hodnotenie: {value}",
+    "runtime": "{hours, plural, =0 {} other {# h }}{minutes} min"
   },
   "Theme": {
     "appearance": "Vzhľad",

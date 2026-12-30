@@ -20,6 +20,14 @@ export interface MovieSummary {
   price: number;
 }
 
+export interface MovieDetails extends Omit<MovieSummary, "logoUrl"> {
+  /** Empty if TMDB has no description. */
+  overview: string;
+  genres: Genre[];
+  /** Minutes. */
+  runtime: number | null;
+}
+
 export interface MoviePage {
   page: number;
   totalPages: number;

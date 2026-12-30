@@ -23,10 +23,12 @@
     "next": "Наступний фільм",
     "pause": "Призупинити",
     "play": "Відтворити",
-    "show": "Показати «{title}»"
+    "show": "Показати «{title}»",
+    "details": "Детальніше"
   },
   "Movie": {
-    "rating": "Рейтинг: {value}"
+    "rating": "Рейтинг: {value}",
+    "runtime": "{hours, plural, =0 {} other {# год }}{minutes} хв"
   },
   "Theme": {
     "appearance": "Зовнішній вигляд",
