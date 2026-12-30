@@ -9,5 +9,7 @@ export default defineConfig({
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
     environment: "jsdom",
     globals: true,
+    // It imports "next/navigation", a path that Node cannot resolve by itself.
+    server: { deps: { inline: ["next-intl"] } },
   },
 });

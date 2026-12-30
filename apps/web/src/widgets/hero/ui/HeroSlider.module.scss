@@ -79,6 +79,15 @@
   font-weight: 700;
 }
 
+.details {
+  margin-top: 16px;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline-color: #fff;
+  }
+}
+
 .arrow,
 .control {
   display: flex;

@@ -34,7 +34,12 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: "Meta" });
-  return { title: t("title"), description: t("description") };
+  const title = t("title");
+  return {
+    // A page sets only its own name, and the template adds the store.
+    title: { default: title, template: `%s | ${title}` },
+    description: t("description"),
+  };
 }
 
 export default async function LocaleLayout({ children, params }: LayoutProps) {

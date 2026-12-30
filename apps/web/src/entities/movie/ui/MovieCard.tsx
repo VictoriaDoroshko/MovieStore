@@ -1,6 +1,7 @@
 import { useLocale } from "next-intl";
 import Image from "next/image";
 import type { MovieSummary } from "@/entities/movie/model/types";
+import { Link } from "@/shared/i18n/navigation";
 import { FilmIcon } from "@/shared/icons";
 import { formatPrice } from "@/shared/lib/formatPrice";
 import styles from "./MovieCard.module.scss";
@@ -33,7 +34,16 @@ export function MovieCard({ movie }: { movie: MovieSummary }) {
           </div>
         )}
       </div>
-      <h3 className={styles.title}>{movie.title}</h3>
+      <h3 className={styles.title}>
+        {/* The home page has 150 cards: loading them all ahead is too much. */}
+        <Link
+          href={`/movie/${movie.slug}`}
+          prefetch={false}
+          className={styles.link}
+        >
+          {movie.title}
+        </Link>
+      </h3>
       <MovieMeta year={movie.year} rating={movie.rating} />
       <p className={styles.price}>{formatPrice(locale, movie.price)}</p>
     </article>

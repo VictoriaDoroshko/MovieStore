@@ -46,9 +46,10 @@
 .list {
   display: flex;
   gap: var(--gap);
-  // Room for a picture that grows on hover: the list cuts off what sticks out.
-  margin: -12px 0 0;
-  padding: 12px var(--gutter) 0;
+  // The list cuts off what sticks out, so this leaves room for a picture that
+  // grows on hover and, at the bottom, for the focus outline of a card.
+  margin: -12px 0 -4px;
+  padding: 12px var(--gutter) 4px;
   overflow-x: auto;
   list-style: none;
   scroll-behavior: smooth;

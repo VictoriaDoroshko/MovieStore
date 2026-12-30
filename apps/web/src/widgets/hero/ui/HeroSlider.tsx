@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { MovieMeta, type MovieSummary } from "@/entities/movie";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { Link } from "@/shared/i18n/navigation";
 import { ArrowIcon, PauseIcon, PlayIcon } from "@/shared/icons";
 import { formatPrice } from "@/shared/lib/formatPrice";
 import styles from "./HeroSlider.module.scss";
@@ -21,6 +22,8 @@ export function HeroSlider({ slides }: HeroSliderProps) {
   const locale = useLocale();
   const [current, setCurrent] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+  // A slide that changes would take the focus away from its link.
+  const [isLinkFocused, setIsLinkFocused] = useState(false);
   // null until the visitor uses the button: then their choice wins.
   const [choice, setChoice] = useState<boolean | null>(null);
   const isMotionReduced = useMediaQuery("(prefers-reduced-motion: reduce)");
@@ -33,14 +36,21 @@ export function HeroSlider({ slides }: HeroSliderProps) {
     setCurrent((index) => (index + direction + slides.length) % slides.length);
 
   useEffect(() => {
-    if (!isPlaying || isHovered || !hasControls) return;
+    if (!isPlaying || isHovered || isLinkFocused || !hasControls) return;
     // Depends on `current`, so every slide gets its full time.
     const timer = setTimeout(
       () => setCurrent((current + 1) % slides.length),
       SLIDE_MS,
     );
     return () => clearTimeout(timer);
-  }, [current, isPlaying, isHovered, hasControls, slides.length]);
+  }, [
+    current,
+    isPlaying,
+    isHovered,
+    isLinkFocused,
+    hasControls,
+    slides.length,
+  ]);
 
   return (
     <section
@@ -61,7 +71,12 @@ export function HeroSlider({ slides }: HeroSliderProps) {
         }
       }}
     >
-      <ul className={styles.slides} aria-live={isPlaying ? "off" : "polite"}>
+      <ul
+        className={styles.slides}
+        aria-live={isPlaying ? "off" : "polite"}
+        onFocus={() => setIsLinkFocused(true)}
+        onBlur={() => setIsLinkFocused(false)}
+      >
         {slides.map((movie, index) => (
           <li
             key={movie.id}
@@ -97,6 +112,12 @@ export function HeroSlider({ slides }: HeroSliderProps) {
               </h2>
               <MovieMeta year={movie.year} rating={movie.rating} />
               <p className={styles.price}>{formatPrice(locale, movie.price)}</p>
+              <Link
+                href={`/movie/${movie.slug}`}
+                className={`button button--primary ${styles.details}`}
+              >
+                {t("details")}
+              </Link>
             </div>
           </li>
         ))}
