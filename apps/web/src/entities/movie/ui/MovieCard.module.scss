@@ -4,6 +4,19 @@
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--surface-2);
+  box-shadow: var(--picture-shadow, none);
+  transition: transform 0.2s;
+
+  // The slider leaves 12px around the pictures for this.
+  @media (hover: hover) {
+    .card:hover & {
+      transform: scale(1.05);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 
   > img {
     object-fit: cover;

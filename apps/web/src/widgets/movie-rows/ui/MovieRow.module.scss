@@ -3,3 +3,40 @@
   padding: 0 var(--gutter);
   font-size: 22px;
 }
+
+// --item-width and --picture-width come from the slider.
+.ranked {
+  // Separates the picture from the number behind it.
+  --picture-shadow: -4px 2px 10px rgb(0 0 0 / 0.45);
+  position: relative;
+  padding-left: calc(var(--item-width) - var(--picture-width));
+
+  > article {
+    position: relative;
+  }
+}
+
+// Centered on the height of the picture, which covers its right edge.
+.rank {
+  position: absolute;
+  top: 0;
+  right: calc(var(--picture-width) + 0.02em);
+  display: flex;
+  align-items: center;
+  height: calc(var(--picture-width) * 9 / 16);
+  // Only an outline. The fill is painted over the inner half of the stroke, which
+  // also hides the lines where the shapes of a digit overlap.
+  color: var(--bg);
+  -webkit-text-stroke: 3px var(--accent-ink);
+  paint-order: stroke fill;
+  font-size: calc(var(--picture-width) * 0.5);
+  font-weight: 800;
+  line-height: 0.75;
+  letter-spacing: -0.1em;
+}
+
+// Two digits do not fit at full width.
+.ranked:nth-child(10) > .rank {
+  transform: scaleX(0.65);
+  transform-origin: right;
+}

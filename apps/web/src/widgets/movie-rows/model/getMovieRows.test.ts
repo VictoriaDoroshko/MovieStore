@@ -23,6 +23,9 @@ const respondWith = (
   emptyGenre?: string,
 ) => {
   if (url.pathname === "/catalog/genres") return Response.json(genres);
+  if (url.pathname === "/catalog/trending") {
+    return Response.json([movieWithoutPicture, movie]);
+  }
   const isEmpty = emptyGenre && url.searchParams.get("genre") === emptyGenre;
   return Response.json({
     page: 1,
@@ -48,6 +51,7 @@ describe("getMovieRows", () => {
     const rows = await getMovieRows("uk");
 
     expect(rows.map((row) => row.title)).toEqual([
+      { list: "topTen" },
       { list: "popular" },
       { list: "topRated" },
       { genre: "Бойовик" },
@@ -61,9 +65,18 @@ describe("getMovieRows", () => {
   it("leaves out movies without a picture", async () => {
     mockApi((url) => respondWith(url, []));
 
-    const [popular] = await getMovieRows("en");
+    const [, popular] = await getMovieRows("en");
 
     expect(popular?.movies.map(({ id }) => id)).toEqual([603]);
+  });
+
+  it("keeps every movie in the top ten, so that the numbers are right", async () => {
+    mockApi((url) => respondWith(url, []));
+
+    const [topTen] = await getMovieRows("en");
+
+    expect(topTen?.isRanked).toBe(true);
+    expect(topTen?.movies.map(({ id }) => id)).toEqual([1920, 603]);
   });
 
   it("leaves out a row with nothing to show", async () => {
@@ -81,6 +94,7 @@ describe("getMovieRows", () => {
     const rows = await getMovieRows("en");
 
     expect(rows.map((row) => row.key)).toEqual([
+      "top_ten",
       "popular",
       "top_rated",
       "genre-35",
