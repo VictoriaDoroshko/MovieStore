@@ -45,6 +45,7 @@ const video = (overrides: Partial<TmdbVideo>): TmdbVideo => ({
 const movie = {
   id: 603,
   title: "Матриця",
+  original_title: "The Matrix",
   overview: "Опис",
   release_date: "1999-03-31",
   vote_average: 8.234,
@@ -167,7 +168,7 @@ describe("getMovie", () => {
 
     expect(await tmdb.getMovie(603, "uk")).toEqual({
       id: 603,
-      slug: "603-матриця",
+      slug: "603-the-matrix",
       title: "Матриця",
       overview: "Опис",
       posterUrl: "https://image.tmdb.org/t/p/w500/poster.jpg",
@@ -184,6 +185,14 @@ describe("getMovie", () => {
     const [url] = fetchMock.mock.calls[0];
     expect(url.searchParams.get("include_adult")).toBe("false");
     expect(url.searchParams.get("include_video_language")).toBe("uk,en,null");
+  });
+
+  it("uses only the id as the slug of a title in another alphabet", async () => {
+    fetchMock.mockResolvedValue(
+      json({ ...movie, title: "Parasite", original_title: "기생충" }),
+    );
+
+    expect((await tmdb.getMovie(603, "en")).slug).toBe("603");
   });
 
   it("falls back to en-US for empty fields only", async () => {

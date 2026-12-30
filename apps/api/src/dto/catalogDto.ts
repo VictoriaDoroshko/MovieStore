@@ -11,7 +11,7 @@ export interface TrailerDto {
 export interface MovieSummaryDto {
   /** TMDB id. */
   id: number;
-  /** `${id}-${slugified title}`; only the leading number identifies the movie. */
+  /** `603-the-matrix`, or `603` if the original title is not in Latin letters. */
   slug: string;
   title: string;
   posterUrl: string | null;
