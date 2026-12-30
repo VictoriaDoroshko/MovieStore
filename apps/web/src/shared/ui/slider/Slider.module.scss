@@ -1,50 +1,89 @@
 .root {
+  // The number of whole items between the gutters.
+  --items: 1.25;
+  --gap: 16px;
+  --item-width: calc(
+    (100cqw - 2 * var(--gutter) - (var(--items) - 1) * var(--gap)) /
+      var(--items)
+  );
   position: relative;
+  container-type: inline-size;
+
+  @media (min-width: 600px) {
+    --items: 3;
+  }
+  @media (min-width: 900px) {
+    --items: 4;
+  }
+  @media (min-width: 1200px) {
+    --items: 5;
+  }
+  @media (min-width: 1800px) {
+    --items: 6;
+  }
 }
 
 .list {
   display: flex;
-  gap: 16px;
+  gap: var(--gap);
   margin: 0;
-  padding: 0;
+  padding: 0 var(--gutter);
   overflow-x: auto;
   list-style: none;
   scroll-behavior: smooth;
+  scroll-padding-inline: var(--gutter);
   scroll-snap-type: x proximity;
   scrollbar-width: none;
 
   > li {
     flex: none;
+    width: var(--item-width);
     scroll-snap-align: start;
   }
 
   @media (prefers-reduced-motion: reduce) {
     scroll-behavior: auto;
   }
+
+  // Dims the items in the gutters, behind the arrows.
+  @media (hover: hover) {
+    mask-image: linear-gradient(
+      to right,
+      rgb(0 0 0 / 0.4) var(--gutter),
+      #000 var(--gutter) calc(100% - var(--gutter)),
+      rgb(0 0 0 / 0.4) calc(100% - var(--gutter))
+    );
+  }
 }
 
+// Transparent: the arrow lies on the dimmed item in the gutter. The button is
+// exactly as large as the visible part of the 16:9 picture.
 .arrow {
   position: absolute;
-  // The parent can move the arrows, e.g. to the middle of the pictures.
-  top: var(--slider-arrow-top, 50%);
+  top: 0;
   z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: max(calc(var(--gutter) - var(--gap)), 48px);
+  height: calc(var(--item-width) * 9 / 16);
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--bg);
-  box-shadow: var(--shadow);
+  border: 0;
+  background: none;
   color: var(--text);
   cursor: pointer;
-  transform: translateY(-50%);
   transition: opacity 0.2s;
 
-  &:hover {
-    background: var(--surface-2);
+  svg {
+    transition: transform 0.2s;
+  }
+
+  &:hover svg {
+    transform: scale(1.25);
+  }
+
+  &:focus-visible {
+    outline-offset: -4px;
   }
 
   &[aria-disabled="true"] {
@@ -56,6 +95,11 @@
     }
   }
 
+  // The gutter is too narrow here, so the arrow covers a bright picture.
+  @media (max-width: 899px) {
+    background: color-mix(in srgb, var(--bg) 60%, transparent);
+  }
+
   // Touch screens scroll with a finger.
   @media (hover: none) {
     display: none;
@@ -63,9 +107,9 @@
 }
 
 .previous {
-  left: -22px;
+  left: 0;
 }
 
 .next {
-  right: -22px;
+  right: 0;
 }

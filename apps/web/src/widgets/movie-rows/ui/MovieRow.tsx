@@ -12,7 +12,7 @@ export function MovieRow({ title, movies }: MovieRowProps) {
   const titleId = useId();
 
   return (
-    <section className={styles.row} aria-labelledby={titleId}>
+    <section aria-labelledby={titleId}>
       <h2 id={titleId} className={styles.title}>
         {title}
       </h2>

@@ -5,9 +5,7 @@
 }
 
 .inner {
-  max-width: 1152px;
-  margin: 0 auto;
-  padding: 24px;
+  padding: 24px var(--gutter);
 
   p {
     margin: 0;

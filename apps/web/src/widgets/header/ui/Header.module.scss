@@ -8,9 +8,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 16px 32px;
-  max-width: 1152px;
-  margin: 0 auto;
-  padding: 16px 24px;
+  padding: 16px var(--gutter);
 }
 
 .logo {
