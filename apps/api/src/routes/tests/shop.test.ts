@@ -11,9 +11,9 @@ import {
   it,
   vi,
 } from "vitest";
-import { errorHandler } from "../middlewares/errorHandler";
-import cartRoutes from "./cartRoutes";
-import orderRoutes from "./orderRoutes";
+import { errorHandler } from "../../middlewares/errorHandler";
+import cartRoutes from "../cartRoutes";
+import orderRoutes from "../orderRoutes";
 
 /** Just enough of Firestore: documents by path, writes applied on commit. */
 const { store, db } = vi.hoisted(() => {
@@ -49,9 +49,9 @@ const { store, db } = vi.hoisted(() => {
   return { store, db };
 });
 
-vi.mock("../firebaseConfig", () => ({ db }));
-vi.mock("../services/tmdb", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../services/tmdb.js")>()),
+vi.mock("../../firebaseConfig", () => ({ db }));
+vi.mock("../../services/tmdb", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../services/tmdb.js")>()),
   getMovie: async (id: number, language: string) => ({
     id,
     title: `Movie ${id} ${language}`,

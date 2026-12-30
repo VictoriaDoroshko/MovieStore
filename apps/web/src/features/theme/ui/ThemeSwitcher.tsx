@@ -2,8 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
+import { useIsMounted } from "@/shared/hooks/useIsMounted";
 import { MoonIcon, SunIcon } from "@/shared/icons";
-import { useIsMounted } from "@/shared/lib/useIsMounted";
 import { ACCENTS } from "@/features/theme/model/accent";
 import { useAccent } from "@/features/theme/model/useAccent";
 import styles from "./ThemeSwitcher.module.scss";

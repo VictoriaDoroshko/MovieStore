@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { TmdbLogo, TmdbVideo } from "./tmdb";
+import type { TmdbLogo, TmdbVideo } from "../tmdb";
 
 const fetchMock = vi.fn<(url: URL) => Promise<Response>>();
 /** Requests for logos, apart from the others so that those can be counted. */
 const imagesMock = vi.fn<(url: URL) => Promise<Response>>();
-let tmdb: typeof import("./tmdb");
+let tmdb: typeof import("../tmdb");
 
 const json = (body: unknown, init?: ResponseInit) =>
   new Response(JSON.stringify(body), init);
@@ -21,7 +21,7 @@ beforeEach(async () => {
   vi.spyOn(console, "error").mockImplementation(() => {});
   // A fresh module gives every test an empty cache.
   vi.resetModules();
-  tmdb = await import("./tmdb.js");
+  tmdb = await import("../tmdb.js");
 });
 
 afterEach(() => {

@@ -1,6 +1,6 @@
 import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { orNull } from "./orNull";
+import { orNull } from "@/shared/api/orNull";
 
 const failure = () => Promise.reject(new Error("502"));
 

@@ -4,7 +4,7 @@ import {
   openDrawer,
   selectIsCartDrawerOpen,
 } from "@/features/cart";
-import { makeStore } from "./store";
+import { makeStore } from "@/app/store/store";
 
 describe("makeStore", () => {
   it("opens and closes the cart drawer", () => {

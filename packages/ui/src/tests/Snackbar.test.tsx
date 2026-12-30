@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { render } from "@testing-library/react";
-import { Snackbar } from "./Snackbar";
+import { Snackbar } from "../Snackbar";
 
 describe("Snackbar", () => {
   beforeEach(() => {
