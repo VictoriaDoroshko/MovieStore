@@ -61,7 +61,7 @@ const form = useForm<Values>({ resolver: zodResolver(schema) });
 - Catalog list and movie page use ISR: `export const revalidate = 60`. Server Components read the API with `apiGet` (`shared/api/apiGet.ts`); let its errors through on a running site, so that Next.js keeps the last good page.
 - Browser-only third-party widgets (react-slick, charts) → `widgets/` with `dynamic(() => import(...), { ssr: false })`.
 - All pages live under `src/app/[locale]/`, which also holds the root layout, the error boundary (`error.tsx`) and `not-found.tsx`. Route-level boundaries only if a route has unique failure modes.
-- Every page and layout calls `setRequestLocale(locale)`, otherwise it is not rendered statically.
+- Server code gets the locale from `getLocale()` of `next-intl/server`, not from `params`. It works in any Server Component and keeps the page static.
 
 ## Languages (apps/web)
 
