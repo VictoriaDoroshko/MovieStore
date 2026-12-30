@@ -18,7 +18,7 @@ export function MovieCard({ movie }: { movie: MovieSummary }) {
     <article>
       <div className={styles.frame}>
         {imageUrl ? (
-          // The title is right below, so the picture needs no text.
+          // The title is right below, so the pictures need no text.
           <Image src={imageUrl} alt="" fill sizes={PICTURE_SIZES} />
         ) : (
           <svg
@@ -33,6 +33,13 @@ export function MovieCard({ movie }: { movie: MovieSummary }) {
             <rect x="3" y="4" width="18" height="16" rx="2" />
             <path d="M7 4v16M17 4v16M3 8h4M3 12h18M3 16h4M17 8h4M17 16h4" />
           </svg>
+        )}
+        {imageUrl && movie.logoUrl && (
+          <div className={styles.shade}>
+            <div className={styles.logo}>
+              <Image src={movie.logoUrl} alt="" fill sizes="240px" />
+            </div>
+          </div>
         )}
       </div>
       <h3 className={styles.title}>{movie.title}</h3>

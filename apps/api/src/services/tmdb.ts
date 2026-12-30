@@ -19,6 +19,8 @@ const MAX_PARALLEL_REQUESTS = 8;
 const REQUEST_TIMEOUT_MS = 8000;
 const MAX_RETRY_DELAY_MS = 5000;
 const TRENDING_LIMIT = 10;
+/** Logos are optional, so a list does not wait for them any longer. */
+const MAX_LOGO_WAIT_MS = 3000;
 
 export const MAX_PAGE = 5;
 
@@ -58,6 +60,11 @@ export interface TmdbVideo {
   site: string;
   type: string;
   official: boolean;
+  iso_639_1: string | null;
+}
+
+export interface TmdbLogo {
+  file_path: string;
   iso_639_1: string | null;
 }
 
@@ -144,7 +151,9 @@ const get = <T>(
 const imageUrl = (size: string, path?: string | null): string | null =>
   path ? `${IMAGE_URL}/${size}${path}` : null;
 
-const toSummary = (movie: TmdbMovie): MovieSummaryDto => {
+type MovieBase = Omit<MovieSummaryDto, "logoUrl">;
+
+const toMovieBase = (movie: TmdbMovie): MovieBase => {
   const title = movie.title || movie.original_title || "";
   const titleSlug = slugify(title);
   const year = Number(movie.release_date?.slice(0, 4)) || null;
@@ -163,8 +172,55 @@ const toSummary = (movie: TmdbMovie): MovieSummaryDto => {
   };
 };
 
-const toSummaries = (movies: TmdbMovie[]): MovieSummaryDto[] =>
-  movies.filter((movie) => !movie.adult).map(toSummary);
+/** The user's language, then English. */
+export const pickLogo = (
+  logos: TmdbLogo[],
+  language: Language,
+): string | null => {
+  const logo =
+    logos.find(({ iso_639_1 }) => iso_639_1 === language) ??
+    logos.find(({ iso_639_1 }) => iso_639_1 === "en");
+  // TMDB also serves its SVG logos as PNG.
+  return imageUrl("w500", logo?.file_path.replace(/\.svg$/, ".png"));
+};
+
+/** Logos in all our languages, so that every language shares one request. */
+const getLogos = (movieId: number): Promise<TmdbLogo[]> => {
+  const url = new URL(`${API_URL}/movie/${movieId}/images`);
+  const languages = Object.keys(TMDB_LANGUAGES).join(",");
+  url.searchParams.set("include_image_language", languages);
+
+  return cache.getOrLoad(url.toString(), async () => {
+    const { logos } = await limit(() => request<{ logos: TmdbLogo[] }>(url));
+    // The response also lists every poster and backdrop: do not cache those.
+    return logos.map(({ file_path, iso_639_1 }) => ({ file_path, iso_639_1 }));
+  });
+};
+
+const toSummaries = async (
+  movies: TmdbMovie[],
+  language: Language,
+): Promise<MovieSummaryDto[]> => {
+  let timer: NodeJS.Timeout | undefined;
+  const timeout = new Promise<TmdbLogo[]>((resolve) => {
+    timer = setTimeout(() => resolve([]), MAX_LOGO_WAIT_MS);
+  });
+
+  const summaries = await Promise.all(
+    movies.map(async (movie) => {
+      const logos = getLogos(movie.id).catch(() => []);
+      return {
+        ...toMovieBase(movie),
+        logoUrl: pickLogo(await Promise.race([logos, timeout]), language),
+      };
+    }),
+  );
+  clearTimeout(timer);
+  return summaries;
+};
+
+const withoutAdult = (movies: TmdbMovie[]): TmdbMovie[] =>
+  movies.filter((movie) => !movie.adult);
 
 const fillGenreNames = (
   genres: TmdbGenre[],
@@ -205,7 +261,8 @@ export const getTrending = async (
   language: Language,
 ): Promise<MovieSummaryDto[]> => {
   const page = await get<TmdbPage>("/trending/movie/week", language);
-  return toSummaries(page.results).slice(0, TRENDING_LIMIT);
+  const movies = withoutAdult(page.results).slice(0, TRENDING_LIMIT);
+  return toSummaries(movies, language);
 };
 
 export const getMovies = async (
@@ -232,7 +289,7 @@ export const getMovies = async (
   return {
     page: response.page,
     totalPages: Math.min(response.total_pages, MAX_PAGE),
-    results: toSummaries(response.results),
+    results: await toSummaries(withoutAdult(response.results), language),
   };
 };
 
@@ -267,7 +324,7 @@ export const getMovie = async (
   const english = isComplete ? null : await load("en");
 
   return {
-    ...toSummary({ ...movie, title: movie.title || english?.title }),
+    ...toMovieBase({ ...movie, title: movie.title || english?.title }),
     overview: movie.overview || english?.overview || "",
     trailer: pickTrailer(movie.videos?.results ?? [], language),
     genres: fillGenreNames(genres, english?.genres ?? []),
