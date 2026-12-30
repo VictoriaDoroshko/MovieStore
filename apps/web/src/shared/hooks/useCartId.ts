@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { getOrCreateCartId, subscribeCartId } from "./cartId";
+import { getOrCreateCartId, subscribeCartId } from "@/shared/lib/cartId";
 
 const getServerSnapshot = () => undefined;
 

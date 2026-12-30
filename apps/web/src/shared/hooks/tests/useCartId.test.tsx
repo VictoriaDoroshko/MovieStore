@@ -1,8 +1,8 @@
 import { act, renderHook } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { getOrCreateCartId, resetCartId } from "./cartId";
-import { useCartId } from "./useCartId";
+import { getOrCreateCartId, resetCartId } from "@/shared/lib/cartId";
+import { useCartId } from "@/shared/hooks/useCartId";
 
 const CartId = () => <>{useCartId() ?? "none"}</>;
 

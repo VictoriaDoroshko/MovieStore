@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { CartItem } from "../types";
-import { addOne, readItems, removeOne, totalOf } from "./cart";
+import type { CartItem } from "../../types";
+import { addOne, readItems, removeOne, totalOf } from "../cart";
 
 const item = (overrides: Partial<CartItem> = {}): CartItem => ({
   movieId: 603,

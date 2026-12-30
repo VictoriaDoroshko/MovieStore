@@ -4,9 +4,9 @@ import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { MovieMeta, type MovieSummary } from "@/entities/movie";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { ArrowIcon, PauseIcon, PlayIcon } from "@/shared/icons";
 import { formatPrice } from "@/shared/lib/formatPrice";
-import { useMediaQuery } from "@/shared/lib/useMediaQuery";
 import styles from "./HeroSlider.module.scss";
 
 const SLIDE_MS = 7000;

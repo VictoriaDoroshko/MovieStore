@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { priceFor } from "./price";
+import { priceFor } from "../price";
 
 describe("priceFor", () => {
   it.each([

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sum } from "./sum";
+import { sum } from "@/shared/lib/sum";
 
 describe("sum", () => {
   it("adds two numbers", () => {

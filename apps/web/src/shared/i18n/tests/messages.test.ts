@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import en from "./messages/en.json";
-import sk from "./messages/sk.json";
-import uk from "./messages/uk.json";
+import en from "@/shared/i18n/messages/en.json";
+import sk from "@/shared/i18n/messages/sk.json";
+import uk from "@/shared/i18n/messages/uk.json";
 
 const keysOf = (messages: object, prefix = ""): string[] =>
   Object.entries(messages).flatMap(([key, value]) =>

@@ -1,7 +1,10 @@
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
-import { ACCENT_INIT_SCRIPT, ACCENT_STORAGE_KEY } from "./accent";
-import { useAccent } from "./useAccent";
+import {
+  ACCENT_INIT_SCRIPT,
+  ACCENT_STORAGE_KEY,
+} from "@/features/theme/model/accent";
+import { useAccent } from "@/features/theme/model/useAccent";
 
 const runInitScript = () => new Function(ACCENT_INIT_SCRIPT)();
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatPrice } from "./formatPrice";
+import { formatPrice } from "@/shared/lib/formatPrice";
 
 describe("formatPrice", () => {
   it("puts the symbol first and uses a dot in English", () => {

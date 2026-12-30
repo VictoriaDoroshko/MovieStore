@@ -32,7 +32,7 @@ shared      framework-agnostic utilities (api base, ui primitives via @repo/ui, 
 
 Inside a slice, layout is `model/` (types, slices, hooks), `ui/` (React components), `api/` (RTK Query endpoints), `lib/` (pure helpers). Only `ui` and `api` are re-exported from the slice's `index.ts`.
 
-SVG icons live in `shared/icons/`, one component per file, and are imported from `@/shared/icons`. `shared/ui/` is only for components.
+Inside `shared/`, each kind of code has its own folder: `ui/` only components, `hooks/` React hooks, `lib/` plain functions, `icons/` SVG icons, one component per file, imported from `@/shared/icons`.
 
 Imports in `apps/web` use the `@/` alias (`apps/web/src/`): `@/shared/i18n/navigation`, `@/features/theme/model/accent`. Never use `../` (ESLint rejects it), so a file can be moved without rewriting its imports. `./` is only for files in the same folder or below it: `./Header.module.scss`. The alias is defined once, in `apps/web/tsconfig.json`; Next.js, Vitest and ESLint read it from there.
 
@@ -42,7 +42,7 @@ Imports in `apps/web` use the `@/` alias (`apps/web/src/`): `@/shared/i18n/navig
 - Typed hooks (`useAppDispatch`, `useAppSelector`) live in `shared/store/hooks.ts`. They do not know `RootState`: a selector in `model/selectors.ts` types only the part of the state it reads, e.g. `(state: { cartUi: CartUiState }) => …`.
 - Async state: RTK Query. One API per feature (`features/<slice>/api/<slice>Api.ts`), split from `shared/api/baseApi.ts`.
 - Cache invalidation: tags. Mutations call `invalidatesTags`, queries declare `providesTags`.
-- Persist: only the cart id, a string in `localStorage` (`shared/lib/cartId.ts`, read with `useCartId`). The cart itself lives on the server. No `redux-persist`.
+- Persist: only the cart id, a string in `localStorage` (`shared/lib/cartId.ts`, read with `shared/hooks/useCartId.ts`). The cart itself lives on the server. No `redux-persist`.
 - Optimistic updates for mutations that touch cart or checkout. Rollback on `onQueryStarted` rejection.
 
 ## Forms
@@ -108,7 +108,7 @@ Never `--no-verify` or `--no-gpg-sign` for convenience. Fix the underlying issue
 
 ## Testing
 
-Vitest. Co-located as `<file>.test.ts(x)`. First tests target the riskiest pure logic (`cartSlice` reducer, Zod schemas, API transforms). Component tests only where behavior is non-trivial.
+Vitest. Tests live in a `tests/` folder next to the code they check: `shared/lib/tests/formatPrice.test.ts`. First tests target the riskiest pure logic (`cartSlice` reducer, Zod schemas, API transforms). Component tests only where behavior is non-trivial.
 
 ## Backend (apps/api, added in PR 2)
 
