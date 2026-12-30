@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { TmdbVideo } from "./tmdb";
+import type { TmdbLogo, TmdbVideo } from "./tmdb";
 
 const fetchMock = vi.fn<(url: URL) => Promise<Response>>();
+/** Requests for logos, apart from the others so that those can be counted. */
+const imagesMock = vi.fn<(url: URL) => Promise<Response>>();
 let tmdb: typeof import("./tmdb");
 
 const json = (body: unknown, init?: ResponseInit) =>
@@ -11,7 +13,10 @@ const requestedLanguages = () =>
   fetchMock.mock.calls.map(([url]) => url.searchParams.get("language"));
 
 beforeEach(async () => {
-  vi.stubGlobal("fetch", fetchMock);
+  imagesMock.mockImplementation(async () => json({ logos: [] }));
+  vi.stubGlobal("fetch", (url: URL) =>
+    url.pathname.endsWith("/images") ? imagesMock(url) : fetchMock(url),
+  );
   vi.stubEnv("TMDB_TOKEN", "test-token");
   vi.spyOn(console, "error").mockImplementation(() => {});
   // A fresh module gives every test an empty cache.
@@ -21,6 +26,7 @@ beforeEach(async () => {
 
 afterEach(() => {
   fetchMock.mockReset();
+  imagesMock.mockReset();
   vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
@@ -96,6 +102,62 @@ describe("pickTrailer", () => {
 
     expect(tmdb.pickTrailer(videos, "uk")).toBeNull();
     expect(tmdb.pickTrailer([], "uk")).toBeNull();
+  });
+});
+
+describe("logos", () => {
+  const logo = (file_path: string, iso_639_1: string | null): TmdbLogo => ({
+    file_path,
+    iso_639_1,
+  });
+  const page = { page: 1, total_pages: 1, results: [movie] };
+  const logoUrls = (movies: { logoUrl: string | null }[]) =>
+    movies.map(({ logoUrl }) => logoUrl);
+
+  it("prefers the requested language, then English", () => {
+    const logos = [logo("/en.png", "en"), logo("/uk.png", "uk")];
+
+    expect(tmdb.pickLogo(logos, "uk")).toMatch(/\/w500\/uk\.png$/);
+    expect(tmdb.pickLogo(logos, "sk")).toMatch(/\/w500\/en\.png$/);
+    expect(tmdb.pickLogo([logo("/uk.png", "uk")], "en")).toBeNull();
+  });
+
+  it("asks for a PNG instead of an SVG", () => {
+    expect(tmdb.pickLogo([logo("/en.svg", "en")], "en")).toMatch(/en\.png$/);
+  });
+
+  it("requests the logos of a movie once for all languages", async () => {
+    fetchMock.mockImplementation(async () => json(page));
+    imagesMock.mockImplementation(async () =>
+      json({ logos: [logo("/en.png", "en"), logo("/uk.png", "uk")] }),
+    );
+
+    const uk = await tmdb.getTrending("uk");
+    const en = await tmdb.getTrending("en");
+
+    expect(logoUrls([...uk, ...en])).toEqual([
+      "https://image.tmdb.org/t/p/w500/uk.png",
+      "https://image.tmdb.org/t/p/w500/en.png",
+    ]);
+    expect(imagesMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("returns the movies when the logos fail", async () => {
+    fetchMock.mockResolvedValue(json(page));
+    imagesMock.mockRejectedValue(new TypeError("fetch failed"));
+
+    expect(logoUrls(await tmdb.getTrending("uk"))).toEqual([null]);
+  });
+
+  it("does not wait for slow logos longer than 3 seconds", async () => {
+    vi.useFakeTimers();
+    fetchMock.mockResolvedValue(json(page));
+    imagesMock.mockReturnValue(new Promise(() => {}));
+
+    const result = tmdb.getTrending("uk");
+    await vi.advanceTimersByTimeAsync(3000);
+
+    expect(logoUrls(await result)).toEqual([null]);
   });
 });
 

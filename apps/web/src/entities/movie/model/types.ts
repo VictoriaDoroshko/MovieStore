@@ -12,6 +12,8 @@ export interface MovieSummary {
   title: string;
   posterUrl: string | null;
   backdropUrl: string | null;
+  /** The title as a transparent picture. */
+  logoUrl: string | null;
   year: number | null;
   rating: number | null;
   /** USD. Set by the server. */

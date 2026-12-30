@@ -16,12 +16,14 @@ export interface MovieSummaryDto {
   title: string;
   posterUrl: string | null;
   backdropUrl: string | null;
+  /** The title as a transparent picture, in the requested language or English. */
+  logoUrl: string | null;
   year: number | null;
   rating: number | null;
   price: number;
 }
 
-export interface MovieDto extends MovieSummaryDto {
+export interface MovieDto extends Omit<MovieSummaryDto, "logoUrl"> {
   overview: string;
   trailer: TrailerDto | null;
   genres: GenreDto[];
