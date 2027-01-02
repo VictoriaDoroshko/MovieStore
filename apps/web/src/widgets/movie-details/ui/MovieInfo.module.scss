@@ -1,5 +1,6 @@
-// The text lies on a dark picture, so it is white in both themes. A long
-// description makes the section taller.
+// The text lies on a dark picture, so it is white in both themes. The bottom
+// edge is dark in both too: #0f1319 is the background of the dark theme. A long
+// title makes the section taller.
 .root {
   --meta-color: #fff;
   position: relative;
@@ -14,22 +15,18 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(
-      to top right,
-      rgb(0 0 0 / 0.9) 20%,
-      rgb(0 0 0 / 0) 75%
-    );
+    background:
+      linear-gradient(to top, #0f1319, transparent 50px),
+      linear-gradient(to top right, rgb(0 0 0 / 0.9) 20%, rgb(0 0 0 / 0) 75%);
     content: "";
   }
 
   // The text takes the whole width here, so the picture is darker all over.
   @media (max-width: 899px) {
     &::before {
-      background: linear-gradient(
-        to top,
-        rgb(0 0 0 / 0.9) 40%,
-        rgb(0 0 0 / 0.2)
-      );
+      background:
+        linear-gradient(to top, #0f1319, transparent 50px),
+        linear-gradient(to top, rgb(0 0 0 / 0.9) 40%, rgb(0 0 0 / 0.2));
     }
   }
 }
@@ -42,13 +39,41 @@
 .content {
   position: relative;
   z-index: 1;
-  width: min(640px, 100%);
-  box-sizing: content-box;
-  padding: 160px var(--gutter) 48px;
+  display: flex;
+  align-items: flex-end;
+  gap: 40px;
+  width: 100%;
+  padding: 120px var(--gutter) 88px;
+}
 
+.poster {
+  position: relative;
+  flex: none;
+  width: 220px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: var(--radius);
+
+  // A phone has no room for it next to the title.
   @media (max-width: 899px) {
-    box-sizing: border-box;
-    width: 100%;
+    display: none;
+  }
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.logo {
+  position: relative;
+  width: min(440px, 100%);
+  height: clamp(100px, 13vw, 200px);
+  margin: 0 0 16px;
+
+  img {
+    object-fit: contain;
+    object-position: left bottom;
   }
 }
 
@@ -58,18 +83,30 @@
   line-height: 1.1;
 }
 
-.genres {
-  margin: 8px 0 0;
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
   font-size: 14px;
 }
 
+.genres {
+  margin: 0;
+  font-weight: 700;
+}
+
 .overview {
+  max-width: 1000px;
   margin: 16px 0 0;
   line-height: 1.5;
 }
 
 .price {
-  margin: 16px 0 0;
+  margin: 16px 0 12px;
   font-size: 24px;
   font-weight: 700;
+}
+
+.addToCart {
+  width: min(280px, 100%);
 }
