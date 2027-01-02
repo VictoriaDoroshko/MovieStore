@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getAlternates } from "@/shared/i18n/getAlternates";
 import { Hero } from "@/widgets/hero";
-import { MovieRows } from "@/widgets/movie-rows";
+import { MovieRows } from "@/widgets/movieRows";
 import styles from "./page.module.scss";
 
 export const revalidate = 60;

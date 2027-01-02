@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getMovie } from "@/entities/movie";
 import { getAlternates } from "@/shared/i18n/getAlternates";
 import { permanentRedirect } from "@/shared/i18n/navigation";
-import { MovieInfo } from "@/widgets/movie-details";
+import { MovieInfo } from "@/widgets/movieDetails";
 
 interface PageProps {
   params: Promise<{ slug: string }>;

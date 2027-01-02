@@ -27,6 +27,9 @@
     "details": "Viac informácií"
   },
   "Movie": {
+    "description": "Popis",
+    "people": "Herci a tvorcovia",
+    "directors": "Réžia: {names}",
     "addToCart": "Pridať do košíka",
     "rating": "Hodnotenie: {value}",
     "runtime": "{hours, plural, =0 {} other {# h }}{minutes} min"

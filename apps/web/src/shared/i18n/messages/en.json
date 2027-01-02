@@ -27,6 +27,9 @@
     "details": "Details"
   },
   "Movie": {
+    "description": "Description",
+    "people": "Cast and crew",
+    "directors": "Directed by {names}",
     "addToCart": "Add to cart",
     "rating": "Rating: {value}",
     "runtime": "{hours, plural, =0 {} other {# h }}{minutes} min"

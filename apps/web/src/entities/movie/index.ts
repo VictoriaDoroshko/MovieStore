@@ -5,5 +5,5 @@ export type {
   MoviePage,
   MovieSummary,
 } from "./model/types";
-export { MovieCard } from "./ui/MovieCard";
-export { MovieMeta } from "./ui/MovieMeta";
+export { MovieCard } from "./ui/movieCard/MovieCard";
+export { MovieMeta } from "./ui/movieMeta/MovieMeta";

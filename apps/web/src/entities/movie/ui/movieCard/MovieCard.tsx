@@ -1,11 +1,11 @@
 import { useLocale } from "next-intl";
 import Image from "next/image";
 import type { MovieSummary } from "@/entities/movie/model/types";
+import { MovieMeta } from "@/entities/movie/ui/movieMeta/MovieMeta";
 import { Link } from "@/shared/i18n/navigation";
 import { FilmIcon } from "@/shared/icons";
 import { formatPrice } from "@/shared/lib/formatPrice";
 import styles from "./MovieCard.module.scss";
-import { MovieMeta } from "./MovieMeta";
 
 // How wide a card is in a slider, see --items in Slider.module.scss.
 const PICTURE_SIZES =

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getMovieRows } from "@/widgets/movie-rows/model/getMovieRows";
+import { getMovieRows } from "@/widgets/movieRows/model/getMovieRows";
 
 const movie = {
   id: 603,

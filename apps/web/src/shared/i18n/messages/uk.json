@@ -27,6 +27,9 @@
     "details": "Детальніше"
   },
   "Movie": {
+    "description": "Опис",
+    "people": "Актори і команда",
+    "directors": "Режисура: {names}",
     "addToCart": "Додати в кошик",
     "rating": "Рейтинг: {value}",
     "runtime": "{hours, plural, =0 {} other {# год }}{minutes} хв"
