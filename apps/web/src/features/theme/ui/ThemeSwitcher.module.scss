@@ -22,6 +22,24 @@
   cursor: pointer;
 }
 
+.moon {
+  display: flex;
+}
+
+.sun {
+  display: none;
+}
+
+:global(:root[data-theme="dark"]) {
+  .moon {
+    display: none;
+  }
+
+  .sun {
+    display: flex;
+  }
+}
+
 .swatch {
   width: 24px;
   height: 24px;
@@ -40,8 +58,12 @@
   &[data-accent-value="amber"] {
     background: #ff9900;
   }
+}
 
-  &[aria-pressed="true"] {
-    box-shadow: 0 0 0 2px var(--text);
-  }
+// Without the attribute the accent is blue, as in variables.scss.
+:global(:root:not([data-accent])) .swatch[data-accent-value="blue"],
+:global(:root[data-accent="blue"]) .swatch[data-accent-value="blue"],
+:global(:root[data-accent="red"]) .swatch[data-accent-value="red"],
+:global(:root[data-accent="amber"]) .swatch[data-accent-value="amber"] {
+  box-shadow: 0 0 0 2px var(--text);
 }
