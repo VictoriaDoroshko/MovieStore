@@ -20,6 +20,15 @@ export interface MovieSummary {
   price: number;
 }
 
+export interface Actor {
+  /** TMDB id. */
+  id: number;
+  name: string;
+  /** The role. Empty if TMDB does not know it. */
+  character: string;
+  photoUrl: string | null;
+}
+
 export interface MovieDetails extends MovieSummary {
   originalTitle: string;
   /** Empty if TMDB has no description. */
@@ -27,6 +36,8 @@ export interface MovieDetails extends MovieSummary {
   genres: Genre[];
   /** Minutes. */
   runtime: number | null;
+  cast: Actor[];
+  directors: string[];
 }
 
 export interface MoviePage {

@@ -1,0 +1,41 @@
+.directors {
+  margin: 0 0 24px;
+  font-weight: 700;
+}
+
+.cast {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 24px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 40px;
+  font-weight: 700;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.name {
+  margin: 8px 0 0;
+  font-weight: 700;
+}
+
+.character {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}

@@ -21,6 +21,7 @@ const MAX_RETRY_DELAY_MS = 5000;
 const TRENDING_LIMIT = 10;
 /** Logos are optional, so a list does not wait for them any longer. */
 const MAX_LOGO_WAIT_MS = 3000;
+const MAX_ACTORS = 12;
 
 export const MAX_PAGE = 5;
 
@@ -73,6 +74,15 @@ interface TmdbMovieDetails extends TmdbMovie {
   runtime?: number | null;
   genres?: TmdbGenre[];
   videos?: { results: TmdbVideo[] };
+  credits?: {
+    cast: {
+      id: number;
+      name: string;
+      character?: string | null;
+      profile_path?: string | null;
+    }[];
+    crew: { name: string; job: string }[];
+  };
 }
 
 const cache = new TtlCache(CACHE_TTL_MS, CACHE_MAX_ENTRIES);
@@ -309,7 +319,7 @@ export const getMovie = async (
 ): Promise<MovieDto> => {
   const load = (locale: Language) =>
     get<TmdbMovieDetails>(`/movie/${id}`, locale, {
-      append_to_response: "videos",
+      append_to_response: "videos,credits",
       include_video_language: [...new Set([locale, "en", "null"])].join(","),
     });
 
@@ -333,6 +343,15 @@ export const getMovie = async (
     trailer: pickTrailer(movie.videos?.results ?? [], language),
     genres: fillGenreNames(genres, english?.genres ?? []),
     runtime: movie.runtime || null,
+    cast: (movie.credits?.cast ?? []).slice(0, MAX_ACTORS).map((actor) => ({
+      id: actor.id,
+      name: actor.name,
+      character: actor.character || "",
+      photoUrl: imageUrl("w185", actor.profile_path),
+    })),
+    directors: (movie.credits?.crew ?? [])
+      .filter(({ job }) => job === "Director")
+      .map(({ name }) => name),
     currency: "USD",
   };
 };

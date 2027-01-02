@@ -3,6 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { MovieMeta, type MovieDetails } from "@/entities/movie";
 import { formatPrice } from "@/shared/lib/formatPrice";
+import { MovieTabs } from "@/widgets/movieDetails/ui/movieTabs/MovieTabs";
 import styles from "./MovieInfo.module.scss";
 
 export function MovieInfo({ movie }: { movie: MovieDetails }) {
@@ -61,14 +62,7 @@ export function MovieInfo({ movie }: { movie: MovieDetails }) {
           </div>
         </div>
       </section>
-      <div className="container">
-        {movie.genres.length > 0 && (
-          <p className={styles.genres}>
-            {movie.genres.map(({ name }) => name).join(", ")}
-          </p>
-        )}
-        {movie.overview && <p className={styles.overview}>{movie.overview}</p>}
-      </div>
+      <MovieTabs movie={movie} />
     </>
   );
 }

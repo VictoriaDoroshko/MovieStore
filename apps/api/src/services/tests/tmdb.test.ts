@@ -54,6 +54,16 @@ const movie = {
   runtime: 136,
   genres: [{ id: 28, name: "Бойовик" }],
   videos: { results: [video({ key: "trailer" })] },
+  credits: {
+    cast: [
+      { id: 1, name: "Keanu Reeves", character: "Neo", profile_path: "/1.jpg" },
+      { id: 2, name: "Extra", character: null, profile_path: null },
+    ],
+    crew: [
+      { name: "Lana Wachowski", job: "Director" },
+      { name: "Somebody Else", job: "Editor" },
+    ],
+  },
 };
 
 describe("language mapping", () => {
@@ -180,6 +190,16 @@ describe("getMovie", () => {
       rating: 8.2,
       year: 1999,
       runtime: 136,
+      cast: [
+        {
+          id: 1,
+          name: "Keanu Reeves",
+          character: "Neo",
+          photoUrl: "https://image.tmdb.org/t/p/w185/1.jpg",
+        },
+        { id: 2, name: "Extra", character: "", photoUrl: null },
+      ],
+      directors: ["Lana Wachowski"],
       price: 4.99,
       currency: "USD",
     });

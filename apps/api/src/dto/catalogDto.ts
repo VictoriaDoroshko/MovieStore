@@ -23,12 +23,23 @@ export interface MovieSummaryDto {
   price: number;
 }
 
+export interface ActorDto {
+  /** TMDB id. */
+  id: number;
+  name: string;
+  /** The role. Empty if TMDB does not know it. */
+  character: string;
+  photoUrl: string | null;
+}
+
 export interface MovieDto extends MovieSummaryDto {
   originalTitle: string;
   overview: string;
   trailer: TrailerDto | null;
   genres: GenreDto[];
   runtime: number | null;
+  cast: ActorDto[];
+  directors: string[];
   currency: "USD";
 }
 
