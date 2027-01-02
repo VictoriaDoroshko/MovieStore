@@ -35,6 +35,7 @@ afterEach(() => {
 
 const video = (overrides: Partial<TmdbVideo>): TmdbVideo => ({
   key: "key",
+  name: "Official Trailer",
   site: "YouTube",
   type: "Trailer",
   official: true,
@@ -83,36 +84,38 @@ describe("language mapping", () => {
   );
 });
 
-describe("pickTrailer", () => {
-  it("prefers the requested language, then English", () => {
+describe("pickTrailers", () => {
+  const keys = (videos: TmdbVideo[]) =>
+    tmdb.pickTrailers(videos, "uk").map(({ key }) => key);
+
+  it("puts the requested language first, then English", () => {
     const other = video({ key: "other", iso_639_1: null });
     const en = video({ key: "en" });
     const uk = video({ key: "uk", iso_639_1: "uk" });
 
-    expect(tmdb.pickTrailer([other, en, uk], "uk")?.key).toBe("uk");
-    expect(tmdb.pickTrailer([other, en], "uk")?.key).toBe("en");
+    expect(keys([other, en, uk])).toEqual(["uk", "en", "other"]);
   });
 
-  it("prefers an official trailer over an unofficial one", () => {
+  it("puts an official trailer before an unofficial one", () => {
     const fanMade = video({ key: "fan", official: false, iso_639_1: "uk" });
     const official = video({ key: "official" });
 
-    expect(tmdb.pickTrailer([fanMade, official], "uk")?.key).toBe("official");
+    expect(keys([fanMade, official])).toEqual(["official", "fan"]);
   });
 
-  it("uses a teaser only when there is no trailer", () => {
+  it("uses teasers only when there is no trailer", () => {
     const teaser = video({ key: "teaser", type: "Teaser", iso_639_1: "uk" });
     const trailer = video({ key: "trailer", official: false });
 
-    expect(tmdb.pickTrailer([teaser, trailer], "uk")?.key).toBe("trailer");
-    expect(tmdb.pickTrailer([teaser], "uk")?.key).toBe("teaser");
+    expect(keys([teaser, trailer])).toEqual(["trailer"]);
+    expect(keys([teaser])).toEqual(["teaser"]);
   });
 
-  it("returns null when nothing is playable", () => {
-    const videos = [video({ site: "Vimeo" }), video({ type: "Clip" })];
-
-    expect(tmdb.pickTrailer(videos, "uk")).toBeNull();
-    expect(tmdb.pickTrailer([], "uk")).toBeNull();
+  it("skips other sites and types, and returns at most six", () => {
+    expect(keys([video({ site: "Vimeo" }), video({ type: "Clip" })])).toEqual(
+      [],
+    );
+    expect(keys(Array.from({ length: 9 }, () => video({})))).toHaveLength(6);
   });
 });
 
@@ -185,7 +188,7 @@ describe("getMovie", () => {
       backdropUrl: null,
       logoUrl: null,
       originalTitle: "The Matrix",
-      trailer: { site: "YouTube", key: "trailer" },
+      trailers: [{ key: "trailer", name: "Official Trailer" }],
       genres: [{ id: 28, name: "Бойовик" }],
       rating: 8.2,
       year: 1999,

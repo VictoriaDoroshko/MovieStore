@@ -4,8 +4,9 @@ export interface GenreDto {
 }
 
 export interface TrailerDto {
-  site: "YouTube";
+  /** YouTube video id. */
   key: string;
+  name: string;
 }
 
 export interface MovieSummaryDto {
@@ -35,7 +36,8 @@ export interface ActorDto {
 export interface MovieDto extends MovieSummaryDto {
   originalTitle: string;
   overview: string;
-  trailer: TrailerDto | null;
+  /** The best one first. */
+  trailers: TrailerDto[];
   genres: GenreDto[];
   runtime: number | null;
   cast: ActorDto[];

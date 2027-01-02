@@ -28,6 +28,8 @@
   },
   "Movie": {
     "description": "Popis",
+    "trailers": "Trailery",
+    "closeTrailer": "Zavrieť trailer",
     "people": "Herci a tvorcovia",
     "directors": "Réžia: {names}",
     "addToCart": "Pridať do košíka",

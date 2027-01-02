@@ -1,0 +1,46 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 24px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.video {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius);
+  background: #000;
+  cursor: pointer;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 70%);
+  color: #fff;
+
+  .video:hover & {
+    background: #000;
+  }
+}
+
+.name {
+  margin: 8px 0 0;
+  font-weight: 700;
+}

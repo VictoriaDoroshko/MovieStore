@@ -22,6 +22,7 @@ const TRENDING_LIMIT = 10;
 /** Logos are optional, so a list does not wait for them any longer. */
 const MAX_LOGO_WAIT_MS = 3000;
 const MAX_ACTORS = 12;
+const MAX_TRAILERS = 6;
 
 export const MAX_PAGE = 5;
 
@@ -58,6 +59,7 @@ interface TmdbGenre {
 
 export interface TmdbVideo {
   key: string;
+  name: string;
   site: string;
   type: string;
   official: boolean;
@@ -242,21 +244,23 @@ const fillGenreNames = (
     name: name || fallback.find((genre) => genre.id === id)?.name || "",
   }));
 
-/** Trailer before teaser, then official, then the user's language, then English. */
-export const pickTrailer = (
+/**
+ * Official first, then the user's language, then English. Teasers are often
+ * vertical clips for phones, so they are used only when there is no trailer.
+ */
+export const pickTrailers = (
   videos: TmdbVideo[],
   language: Language,
-): TrailerDto | null => {
+): TrailerDto[] => {
   const rank = (video: TmdbVideo): number[] => [
-    video.type === "Trailer" ? 0 : 1,
     video.official ? 0 : 1,
     video.iso_639_1 === language ? 0 : video.iso_639_1 === "en" ? 1 : 2,
   ];
-  const [best] = videos
-    .filter(
-      ({ site, type }) =>
-        site === "YouTube" && (type === "Trailer" || type === "Teaser"),
-    )
+  const ofType = (type: string) =>
+    videos.filter((video) => video.site === "YouTube" && video.type === type);
+  const trailers = ofType("Trailer");
+
+  return (trailers.length > 0 ? trailers : ofType("Teaser"))
     .sort((a, b) => {
       const other = rank(b);
       return (
@@ -264,8 +268,9 @@ export const pickTrailer = (
           .map((value, index) => value - other[index])
           .find((difference) => difference !== 0) ?? 0
       );
-    });
-  return best ? { site: "YouTube", key: best.key } : null;
+    })
+    .slice(0, MAX_TRAILERS)
+    .map(({ key, name }) => ({ key, name }));
 };
 
 export const getTrending = async (
@@ -340,7 +345,7 @@ export const getMovie = async (
     ...summary,
     originalTitle: movie.original_title || "",
     overview: movie.overview || english?.overview || "",
-    trailer: pickTrailer(movie.videos?.results ?? [], language),
+    trailers: pickTrailers(movie.videos?.results ?? [], language),
     genres: fillGenreNames(genres, english?.genres ?? []),
     runtime: movie.runtime || null,
     cast: (movie.credits?.cast ?? []).slice(0, MAX_ACTORS).map((actor) => ({

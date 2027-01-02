@@ -29,10 +29,18 @@ export interface Actor {
   photoUrl: string | null;
 }
 
+export interface Trailer {
+  /** YouTube video id. */
+  key: string;
+  name: string;
+}
+
 export interface MovieDetails extends MovieSummary {
   originalTitle: string;
   /** Empty if TMDB has no description. */
   overview: string;
+  /** The best one first. */
+  trailers: Trailer[];
   genres: Genre[];
   /** Minutes. */
   runtime: number | null;

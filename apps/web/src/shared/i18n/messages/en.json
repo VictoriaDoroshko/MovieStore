@@ -28,6 +28,8 @@
   },
   "Movie": {
     "description": "Description",
+    "trailers": "Trailers",
+    "closeTrailer": "Close the trailer",
     "people": "Cast and crew",
     "directors": "Directed by {names}",
     "addToCart": "Add to cart",
