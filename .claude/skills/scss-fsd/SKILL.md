@@ -28,7 +28,7 @@ import "@/app/styles/globals.scss";
 Colocated next to the component, same stem:
 
 ```
-entities/movie/ui/
+entities/movie/ui/movieCard/
   MovieCard.tsx
   MovieCard.module.scss
 ```

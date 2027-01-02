@@ -8,7 +8,7 @@ import {
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import messages from "@/shared/i18n/messages/en.json";
-import { HeroSlider } from "@/widgets/hero/ui/HeroSlider";
+import { HeroSlider } from "@/widgets/hero/ui/heroSlider/HeroSlider";
 
 const slides = ["Dune", "Digger", "Ebenezer"].map((title, index) => ({
   id: index + 1,

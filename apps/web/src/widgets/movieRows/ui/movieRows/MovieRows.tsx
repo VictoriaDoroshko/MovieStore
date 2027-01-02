@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { orNull } from "@/shared/api/orNull";
-import { getMovieRows } from "@/widgets/movie-rows/model/getMovieRows";
-import { MovieRow } from "./MovieRow";
+import { getMovieRows } from "@/widgets/movieRows/model/getMovieRows";
+import { MovieRow } from "@/widgets/movieRows/ui/movieRow/MovieRow";
 import styles from "./MovieRows.module.scss";
 
 export async function MovieRows() {

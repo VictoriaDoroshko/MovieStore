@@ -1,7 +1,7 @@
 import { getLocale } from "next-intl/server";
 import { getTrending } from "@/entities/movie";
 import { orNull } from "@/shared/api/orNull";
-import { HeroSlider } from "./HeroSlider";
+import { HeroSlider } from "@/widgets/hero/ui/heroSlider/HeroSlider";
 
 const SLIDE_COUNT = 5;
 

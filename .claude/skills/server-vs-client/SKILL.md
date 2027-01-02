@@ -21,7 +21,7 @@ Default to **Server**. Opt into Client only when you need one of the client-only
 - Event handlers (`onClick`, `onChange`, `onSubmit`).
 - Browser APIs (`window`, `localStorage`, Intersection Observer).
 - Third-party libs that touch `window` during import. Wrap in `dynamic(..., { ssr: false })` from inside a client file.
-- Examples: `features/language/ui/LanguageSwitcher.tsx`, `widgets/hero/ui/HeroSlider.tsx`.
+- Examples: `features/language/ui/LanguageSwitcher.tsx`, `widgets/hero/ui/heroSlider/HeroSlider.tsx`.
 
 ## Server fetches, Client renders
 

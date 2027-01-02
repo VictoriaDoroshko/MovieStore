@@ -27,7 +27,7 @@ import { useAddToCartMutation } from "@/features/cart/api/cartApi"; // same slic
 ## Forbidden
 
 ```ts
-// entities/movie/ui/MovieCard.tsx
+// entities/movie/ui/movieCard/MovieCard.tsx
 import { openDrawer } from "@/features/cart"; // ✗ entities → features
 ```
 
