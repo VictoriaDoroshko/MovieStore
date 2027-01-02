@@ -9,6 +9,6 @@ Full rules: @docs/CONVENTIONS.md
 - All tag types declared in `baseApi.tagTypes`. Add a new tag there first, then use it.
 - Queries declare `providesTags`, mutations declare `invalidatesTags`. Same tag type on both sides.
 - Redux state must be serializable — no `Date`, `Map`, class instances. Use ISO strings.
-- Optimistic updates: `onQueryStarted` with `updateQueryData`, rollback via `patch.undo()` in the catch. See @.claude/skills/zod-form-pattern.md.
+- Optimistic updates: `onQueryStarted` with `updateQueryData`, rollback via `patch.undo()` in the catch. See @.claude/skills/zod-form-pattern/SKILL.md.
 - Persist only the cart id (`shared/lib/cartId.ts`). No redux-persist: the cart lives on the server.
 - Selectors live in `model/selectors.ts`; use `useAppSelector` from `shared/store/hooks.ts`, never the raw `useSelector`.

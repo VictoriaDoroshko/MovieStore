@@ -1,139 +1,81 @@
 # MovieStore
 
-Turborepo monorepo: Next.js 16 (App Router) storefront + Express/Firebase API. Migration target for the legacy React 18 codebase in `LegacyMovieStore/`.
+A demo online movie store: a catalog with live data from TMDB, in three languages (English, Ukrainian, Slovak), with light and dark themes. It is a rewrite of an older React 18 single-page app as a Next.js and Express monorepo, built together with AI coding tools. Prices are made up and nothing is really sold.
 
-**All architectural conventions:** [docs/CONVENTIONS.md](docs/CONVENTIONS.md).
+![MovieStore home page: a hero slider with a trending movie and the "Top 10 this week" row](docs/images/home.jpg)
 
-## Apps and packages
+**Status:** the catalog and a basic movie page work. The API already supports the cart and orders; their pages in the storefront come next.
 
-- `apps/web` — Next.js 16 storefront, FSD under `apps/web/src/{app,widgets,features,entities,shared}`
-- `apps/api` — Express + Firebase backend (added in PR 2), port 5001
-- `apps/docs` — docs site
-- `@repo/ui` — shared design system (Button, InputField, Snackbar, PreLoader, …)
-- `@repo/eslint-config` — `base` / `next-js` / `react-internal` / `fsd` presets
-- `@repo/typescript-config` — tsconfig presets
+## AI workflow
 
-Everything is TypeScript. Package manager: pnpm. Node ≥24.
+The code is written with Claude Code. The rules it follows are kept in the repository, next to the code.
 
-## Tooling
+| File                                       | Role                                                                                                    |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| [docs/CONVENTIONS.md](docs/CONVENTIONS.md) | The single source of truth: architecture, state, forms, styles, tests, commits                          |
+| [CLAUDE.md](CLAUDE.md)                     | What Claude Code reads first: a map of the workspace, commands, guardrails, and which skill to use when |
+| [.claude/skills/](.claude/skills)          | Short recipes for one kind of task each, such as adding an API route, an RTK Query endpoint or a form   |
+| [.cursor/rules/](.cursor/rules)            | The same rules for Cursor                                                                               |
 
-- **Vitest** for tests, per-workspace, aggregated by `turbo run test`.
-- **ESLint** with `eslint-plugin-boundaries` to enforce FSD layer imports.
-- **Prettier** for formatting (run via `lint-staged` on commit).
-- **Husky** hooks: `pre-commit` (lint-staged), `commit-msg` (commitlint), `pre-push` (`turbo run check-types lint test`).
-- **commitlint** with [Conventional Commits](https://www.conventionalcommits.org) + scoped to `web | api | ui | eslint-config | typescript-config | deps | repo`.
-- **AI tooling:** Claude Code reads `CLAUDE.md` + `.claude/skills/*`; Cursor reads `.cursor/rules/*`. Both reference `docs/CONVENTIONS.md` to avoid drift.
+Skills and Cursor rules refer to the conventions instead of replacing them. When a rule changes, `CONVENTIONS.md` changes first.
 
-### Build
+### From task to merge
 
-To build all apps and packages, run the following command:
+1. **Plan.** A feature is split into small pull requests before any code is written.
+2. **Branch.** Each pull request has its own branch, such as `feat/web-add-hero`.
+3. **Code.** Claude Code loads the skill for that area and makes the changes.
+4. **Review.** A person reads the diff. Nothing is committed without their approval.
+5. **Local checks.** Git hooks format the staged files, check the commit message, and run types, lint and tests before a push.
+6. **CI.** GitHub Actions runs lint, types, tests and the build on every pull request.
+7. **Merge** into `main`.
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+Important rules are also checked by tools, so they do not depend on the AI remembering them: ESLint rejects imports that break the Feature-Sliced Design layers, and commitlint rejects badly formatted commit messages.
 
-```sh
-turbo build
+## Stack
+
+- **Storefront:** Next.js 16 (App Router), React 19, Redux Toolkit, next-intl, SCSS modules, Feature-Sliced Design
+- **API:** Express, Firebase (Firestore), TMDB as the source of movies
+- **Tooling:** TypeScript, Turborepo, pnpm, Vitest, ESLint, Prettier, Husky, GitHub Actions
+
+```
+apps/web                     storefront, port 3000
+apps/api                     REST API, port 5001
+apps/docs                    future showcase of the UI components, port 3001
+packages/ui                  shared React components
+packages/eslint-config       ESLint presets, including the layer rules
+packages/typescript-config   tsconfig presets
 ```
 
-Without global `turbo`, use your package manager:
+## Run it locally
 
-```sh
-npx turbo build
-pnpm exec turbo build
-```
+You need Node 26, pnpm 11, a Firebase project with Firestore, and a free [TMDB](https://www.themoviedb.org/settings/api) "API Read Access Token".
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+1. Install the dependencies and create the API settings file:
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+   ```sh
+   pnpm install
+   cp apps/api/.env.example apps/api/.env.local
+   ```
 
-```sh
-turbo build --filter=docs
-```
+2. Fill in `FIREBASE_DATABASE_URL`, `TMDB_TOKEN` and `WEB_ORIGIN` in `apps/api/.env.local`.
+3. Save the Firebase service account key as `apps/api/serviceAccountKey.json`. Git ignores both files: never commit them.
+4. Start everything:
 
-Without global `turbo`:
+   ```sh
+   pnpm dev
+   ```
 
-```sh
-npx turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
+The store opens at [localhost:3000](http://localhost:3000). The endpoints are described in the [API README](apps/api/README.md).
 
-### Develop
+| Command            | What it does                    |
+| ------------------ | ------------------------------- |
+| `pnpm dev`         | Start all apps                  |
+| `pnpm build`       | Build all apps                  |
+| `pnpm test`        | Run the tests                   |
+| `pnpm lint`        | Run ESLint with the layer rules |
+| `pnpm check-types` | Check the types                 |
+| `pnpm format`      | Format the code with Prettier   |
 
-To develop all apps and packages, run the following command:
+---
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-npx turbo dev
-pnpm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-npx turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+This product uses the TMDB API but is not endorsed or certified by TMDB.
