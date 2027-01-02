@@ -173,6 +173,8 @@ describe("getMovie", () => {
       overview: "Опис",
       posterUrl: "https://image.tmdb.org/t/p/w500/poster.jpg",
       backdropUrl: null,
+      logoUrl: null,
+      originalTitle: "The Matrix",
       trailer: { site: "YouTube", key: "trailer" },
       genres: [{ id: 28, name: "Бойовик" }],
       rating: 8.2,

@@ -27,6 +27,7 @@
     "details": "Viac informácií"
   },
   "Movie": {
+    "addToCart": "Pridať do košíka",
     "rating": "Hodnotenie: {value}",
     "runtime": "{hours, plural, =0 {} other {# h }}{minutes} min"
   },

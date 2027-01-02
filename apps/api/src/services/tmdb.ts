@@ -323,9 +323,12 @@ export const getMovie = async (
     language === "en" ||
     (movie.title && movie.overview && genres.every(({ name }) => name));
   const english = isComplete ? null : await load("en");
+  const title = movie.title || english?.title;
+  const [summary] = await toSummaries([{ ...movie, title }], language);
 
   return {
-    ...toMovieBase({ ...movie, title: movie.title || english?.title }),
+    ...summary,
+    originalTitle: movie.original_title || "",
     overview: movie.overview || english?.overview || "",
     trailer: pickTrailer(movie.videos?.results ?? [], language),
     genres: fillGenreNames(genres, english?.genres ?? []),

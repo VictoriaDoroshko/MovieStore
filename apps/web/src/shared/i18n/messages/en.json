@@ -27,6 +27,7 @@
     "details": "Details"
   },
   "Movie": {
+    "addToCart": "Add to cart",
     "rating": "Rating: {value}",
     "runtime": "{hours, plural, =0 {} other {# h }}{minutes} min"
   },

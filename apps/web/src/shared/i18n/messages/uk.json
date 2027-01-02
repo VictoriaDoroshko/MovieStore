@@ -27,6 +27,7 @@
     "details": "Детальніше"
   },
   "Movie": {
+    "addToCart": "Додати в кошик",
     "rating": "Рейтинг: {value}",
     "runtime": "{hours, plural, =0 {} other {# год }}{minutes} хв"
   },

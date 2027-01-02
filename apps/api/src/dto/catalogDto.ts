@@ -23,7 +23,8 @@ export interface MovieSummaryDto {
   price: number;
 }
 
-export interface MovieDto extends Omit<MovieSummaryDto, "logoUrl"> {
+export interface MovieDto extends MovieSummaryDto {
+  originalTitle: string;
   overview: string;
   trailer: TrailerDto | null;
   genres: GenreDto[];
