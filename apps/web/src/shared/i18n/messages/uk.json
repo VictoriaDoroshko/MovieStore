@@ -28,6 +28,8 @@
   },
   "Movie": {
     "description": "Опис",
+    "trailers": "Трейлери",
+    "closeTrailer": "Закрити трейлер",
     "people": "Актори і команда",
     "directors": "Режисура: {names}",
     "addToCart": "Додати в кошик",

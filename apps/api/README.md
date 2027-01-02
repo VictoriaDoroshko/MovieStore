@@ -15,7 +15,7 @@ All endpoints accept `language=uk|en|sk` (default `uk`). Invalid parameters retu
 - `GET  /catalog/trending` — top 10 movies of the week
 - `GET  /catalog/movies` — a page of movies; use one of `list=popular|top_rated|now_playing` (default `popular`), `genre=<id>` or `query=<text>`, plus `page=1..5`
 - `GET  /catalog/genres` — TMDB genres
-- `GET  /catalog/movies/:id` — one movie with its trailer, by TMDB id
+- `GET  /catalog/movies/:id` — one movie with its trailers, by TMDB id
 
 Prices are made up by the server from the movie's age: this is a demo shop.
 

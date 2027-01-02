@@ -4,6 +4,7 @@ export type {
   MovieDetails,
   MoviePage,
   MovieSummary,
+  Trailer,
 } from "./model/types";
 export { MovieCard } from "./ui/movieCard/MovieCard";
 export { MovieMeta } from "./ui/movieMeta/MovieMeta";
