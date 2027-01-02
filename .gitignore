@@ -27,6 +27,9 @@ out/
 build
 dist
 
+# Docs
+docs/PLAN.md
+docs/reference/
 
 # Debug
 npm-debug.log*

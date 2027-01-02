@@ -12,8 +12,9 @@ Two layers only: globals and modules. No per-feature mega-stylesheets.
 `apps/web/src/app/styles/`:
 
 ```
-variables.scss    colors, spacing, typography, breakpoints — CSS custom properties
+variables.scss    design tokens as CSS custom properties: colors, radius, gutter
 globals.scss      resets, body defaults, imports variables.scss
+components/       styles for @repo/ui, which ships class names without CSS
 ```
 
 Imported once in `src/app/[locale]/layout.tsx`:
@@ -27,21 +28,22 @@ import "@/app/styles/globals.scss";
 Colocated next to the component, same stem:
 
 ```
-features/cart/ui/
-  CartItem.tsx
-  CartItem.module.scss
+entities/movie/ui/
+  MovieCard.tsx
+  MovieCard.module.scss
 ```
 
 Usage:
 
 ```tsx
-import styles from "./CartItem.module.scss";
-<div className={styles.item}>…</div>;
+import styles from "./MovieCard.module.scss";
+<div className={styles.card}>…</div>;
 ```
 
 ## Rules
 
 - No global class names from a module — only via `.module.scss`.
-- Media queries use variables from `variables.scss`, no magic pixel values in modules.
+- Colors come only from `var(--…)`, so that every theme and accent works. Accent-colored text uses `--accent-ink`.
+- For media queries reuse a width that the project already has before adding a new one.
 - Shared mixins live in `src/app/styles/mixins.scss` (create when the second component needs the same one, not before).
 - No inline `style={}` except runtime-only values (`style={{ height: chart.height }}`).
