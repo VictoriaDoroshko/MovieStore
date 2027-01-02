@@ -1,4 +1,5 @@
 export { ArrowIcon } from "./ArrowIcon";
+export { ChevronDownIcon } from "./ChevronDownIcon";
 export { FilmIcon } from "./FilmIcon";
 export { MoonIcon } from "./MoonIcon";
 export { PauseIcon } from "./PauseIcon";

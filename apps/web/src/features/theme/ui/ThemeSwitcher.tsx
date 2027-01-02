@@ -14,7 +14,9 @@ export function ThemeSwitcher() {
   const { resolvedTheme, setTheme } = useTheme();
   const { accent, setAccent } = useAccent();
 
-  // The server does not know the theme, so the first render assumes light.
+  // The server does not know the theme, so the first render assumes light. Only
+  // the labels depend on it: CSS picks the icon and the selected accent from the
+  // attributes of <html>, which are set before the first paint.
   const isDark = isMounted && resolvedTheme === "dark";
 
   return (
@@ -25,7 +27,12 @@ export function ThemeSwitcher() {
         onClick={() => setTheme(isDark ? "light" : "dark")}
         aria-label={isDark ? t("toLight") : t("toDark")}
       >
-        {isDark ? <SunIcon /> : <MoonIcon />}
+        <span className={styles.moon}>
+          <MoonIcon />
+        </span>
+        <span className={styles.sun}>
+          <SunIcon />
+        </span>
       </button>
 
       {ACCENTS.map((value) => (

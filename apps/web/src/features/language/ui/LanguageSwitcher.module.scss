@@ -1,17 +1,17 @@
 .root {
+  position: relative;
+
+  // On a phone the button can be near either edge, so the panel takes the
+  // full width of the page instead of lining up with the button.
+  @media (max-width: 480px) {
+    position: static;
+  }
+}
+
+.button {
   display: flex;
   align-items: center;
-}
-
-.label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-.select {
+  gap: 8px;
   height: 44px;
   padding: 0 12px;
   border: 1px solid var(--line);
@@ -20,6 +20,62 @@
   color: var(--text);
   font-family: inherit;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+
+  &[aria-expanded="true"] {
+    background: var(--text);
+    color: var(--bg);
+
+    svg {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.panel {
+  position: absolute;
+  // Above the hero and the sliders.
+  z-index: 10;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 180px;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  list-style: none;
+
+  @media (max-width: 480px) {
+    top: auto;
+    right: var(--gutter);
+    left: var(--gutter);
+    margin-top: 8px;
+  }
+}
+
+.option {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--surface-2);
+  }
+
+  &[aria-current="true"] {
+    background: var(--surface-2);
+    color: var(--accent-ink);
+  }
 }
